@@ -15,7 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SEED_VERSION = 8;
+const SEED_VERSION = 9;
 const FROM = '2026-09-27', TO = '2026-12-27';
 
 // ── calendar helpers ──────────────────────────────────────────
@@ -53,13 +53,13 @@ const WEEKS = [
   { n: 6,  label: 'Test', start: '2026-10-26', end: '2026-11-01', load: 'deload', block: 1,
     intent: 'Deload and retest. Strength A Monday, aerobic test Wednesday (the day after an easy bike), mobility tests Thursday, Strength B Friday, power and speed Saturday, coordination and skill checks Sunday.' },
   { n: 7,  label: 'Base',  start: '2026-11-02', end: '2026-11-08', load: 'build',  block: 2,
-    intent: 'The Nov–Dec plan starts, and this week doubles as the baseline the September measure week never got: the wall handstand check after Strength A, the pancake and the other mobility tests after Tuesday\'s bike, the power tests on Wednesday, max dead hang after Strength B on Thursday. Saturday\'s 4x4 is the aerobic marker. Every session has one skill, and the days can be swapped freely: the skill travels with the session.' },
+    intent: 'The Nov–Dec plan starts, and this week doubles as the baseline the September measure week never got. Reshuffled on 2 Nov: Strength B opens the week (A was last Tuesday) with a long warm-up and the max dead hang; Tuesday is a 75 min Zone 2 bike with the pancake and mobility tests after; power tests and the wall handstand check Wednesday; Strength A with a max pull-up set Thursday. Saturday\'s 4x4 is the aerobic marker. From here the order is Mon B · Thu A, so the two keep alternating.' },
   { n: 8,  label: 'B2',   start: '2026-11-09', end: '2026-11-15', load: 'build',  block: 2,
     intent: 'First build week. On target means handstand ×3, pancake ×3 and hang ×2 by Sunday, in whatever order the week allows.' },
   { n: 9,  label: 'Peak', start: '2026-11-16', end: '2026-11-22', load: 'peak',   block: 2,
     intent: 'Peak week: 5x4, one step on squat, deadlift and press.' },
   { n: 10,  label: 'Check', start: '2026-11-23', end: '2026-11-29', load: 'deload', block: 2,
-    intent: 'Lighter week and re-checks: pancake Tuesday, power and handstand Wednesday, hang Thursday. No 4x4: Saturday is an easy bike, Friday a light handstand day, and Sunday 29 is the first long easy run, 60 min under 153 with a fixed-HR window inside it.' },
+    intent: 'Lighter week and re-checks: Strength B and the hang Monday, pancake Tuesday, power and handstand Wednesday, Strength A Thursday. No 4x4: Saturday is an easy bike, Friday a light handstand day, and Sunday 29 is the first long easy run, 60 min under 153 with a fixed-HR window inside it.' },
   { n: 11, label: 'B3',   start: '2026-11-30', end: '2026-12-06', load: 'build',  block: 3,
     intent: 'Block 3 opens: power gets expressed — fewer, faster reps. The handstand work moves on to the kick-up and toe pulls once the chest-to-wall hold is in.' },
   { n: 12, label: 'B3',   start: '2026-12-07', end: '2026-12-13', load: 'build',  block: 3,
@@ -67,7 +67,7 @@ const WEEKS = [
   { n: 13, label: 'Peak', start: '2026-12-14', end: '2026-12-20', load: 'peak',   block: 3,
     intent: 'Last hard week before Christmas: 5x4, deadlift 100.' },
   { n: 14, label: 'Final',     start: '2026-12-21', end: '2026-12-27', load: 'test',   block: 3,
-    intent: 'Final checks around Christmas. Tuesday\'s bike is traded for the second long run of the plan: 10 km under 153. Strength A Monday, power and the handstand check Wednesday, Strength B and the hang Thursday, mobility tests on Christmas Day if the morning allows, an easy bike Saturday, coordination and skill checks Sunday. Then read the two months and choose Q1.' },
+    intent: 'Final checks around Christmas. Tuesday\'s bike is traded for the second long run of the plan: 10 km under 153. Strength B and the hang Monday, power and the handstand check Wednesday, Strength A Thursday, mobility tests on Christmas Day if the morning allows, an easy bike Saturday, coordination and skill checks Sunday. Then read the two months and choose Q1.' },
 ];
 const weekOf = k => WEEKS.find(w => w.n >= 1 && k >= w.start && k <= w.end);
 
@@ -98,11 +98,11 @@ const BLOCKS = [
 ];
 
 // ── strength tables (week n → prescription) ───────────────────
-const SQUAT   = { 1: 57.5, 3: 57.5, 4: 60, 5: 60, 6: 60, 7: 62.5, 8: 65, 9: 65, 10: 65, 11: 65, 12: 67.5, 13: 67.5, 14: 67.5 };
+const SQUAT   = { 1: 57.5, 3: 57.5, 4: 60, 5: 60, 6: 60, 7: 65, 8: 65, 9: 65, 10: 65, 11: 65, 12: 67.5, 13: 67.5, 14: 67.5 };
 const INCLINE = { 1: 54, 3: 54, 4: 55, 5: 55, 6: 55, 7: 57.5, 8: 60, 9: 60, 10: 60, 11: 60, 12: 62.5, 13: 62.5, 14: 62.5 };
 const PULL    = { 1: [4, 4], 3: [4, 5], 4: [3, 6], 5: [4, 6], 6: [3, 6], 7: [4, 5], 8: [4, 6], 9: [3, 7], 10: [3, 7], 11: [4, 7], 12: [3, 8], 13: [3, 8], 14: [3, 8] };
 const T2B     = { 1: [3, 8], 3: [3, 8], 4: [3, 8], 5: [3, 10], 6: [2, 8], 7: [3, 10], 8: [3, 10], 9: [3, 12], 10: [2, 8], 11: [3, 12], 12: [3, 12], 13: [3, 12], 14: [2, 8] };
-const DEAD    = { 2: 80, 3: 82.5, 4: 85, 5: 85, 6: 85, 7: 90, 8: 92.5, 9: 95, 10: 95, 11: 95, 12: 97.5, 13: 100, 14: 100 };
+const DEAD    = { 2: 80, 3: 82.5, 4: 85, 5: 85, 6: 85, 7: 92.5, 8: 92.5, 9: 95, 10: 95, 11: 95, 12: 97.5, 13: 100, 14: 100 };
 const OHP     = { 2: 32, 3: 34, 4: 35, 5: 35, 6: 35, 7: 35, 8: 35, 9: 36, 10: 36, 11: 37.5, 12: 37.5, 13: 38.5, 14: 38.5 };
 const ROW     = { 2: 50, 3: 52, 4: 52, 5: 54, 6: 52, 7: 54, 8: 55, 9: 56, 10: 54, 11: 56, 12: 57.5, 13: 58, 14: 56 };
 const DIPS    = { 2: [3, 6, 7.5], 3: [3, 6, 10], 4: [3, 6, 10], 5: [3, 7, 10], 6: [3, 6, 10], 7: [3, 6, 10], 8: [3, 7, 10], 9: [3, 6, 12.5], 10: [3, 6, 12.5],
@@ -322,21 +322,23 @@ const SPECIAL = {
     note: 'Coordination tests in Complementary; handstand, tumbling and L-sit checks in Accessory. Then look at Progress: every number from block 1 is in.' },
 
   // Week 7 — the Nov–Dec baseline, inside normal sessions
-  '2026-11-02': { tests: { accessory: ['handstand'] }, firstSetMax: true,
-    note: 'Nov–Dec plan, day 1. First pull-up set is max strict reps from a dead hang; Accessory is the wall handstand check — try your rung and the next, mark the first you can\'t pass yet.' },
-  '2026-11-03': { tests: { accessory: T_MOB },
-    note: 'Baseline: the pancake (cm), knee-to-wall and toe touch go in Accessory, after the bike, while you\'re warm. These are the numbers December is measured against.' },
-  '2026-11-04': { theme: 'Baseline — power & speed', tests: { main: T_POWER },
-    note: 'Baseline power tests: broad jump, vertical jump, 20 m sprint, med-ball throw, full rest between. Then the handstand block — or do it first while fresh.' },
-  '2026-11-05': { tests: { accessory: T_HANG }, note: 'Baseline: max dead hang in Accessory, after the lifts.' },
+  '2026-11-02': { tests: { accessory: T_HANG }, theme: 'Strength B — long warm-up',
+    blockMinutes: { open: 10, complementary: 20, mobility: 10, 'main-focus': 45, accessory: 5, close: 0 },
+    note: 'Nov–Dec plan, day 1, reshuffled: Strength B today (A was last Tuesday). Complementary and Mobility get 30 min between them — take all of it, the deadlift wants warm hips and a quiet shoulder blade. Max dead hang in Accessory after the lifts: the Nov–Dec baseline.' },
+  '2026-11-03': { bike: 75, tests: { accessory: T_MOB },
+    blockMinutes: { open: 10, complementary: 0, mobility: 0, 'main-focus': 75, accessory: 15, close: 0 },
+    note: 'Back on the bike: 75 min of Zone 2, nose breathing, 134–153. Then the baseline pancake (cm), knee-to-wall and toe touch in Accessory while you\'re warm — the numbers December is measured against.' },
+  '2026-11-04': { theme: 'Baseline — power & handstand', tests: { main: T_POWER, accessory: ['handstand'] },
+    note: 'Baseline power tests: broad jump, vertical jump, 20 m sprint, med-ball throw, full rest between. Then the wall handstand check in Accessory — try your rung and the next, mark the first you can\'t pass yet.' },
+  '2026-11-05': { firstSetMax: true, note: 'Strength A. First pull-up set is max strict reps from a dead hang — the Nov–Dec baseline.' },
   '2026-11-08': { tests: { complementary: T_COORD }, note: 'Optional: the coordination tests in Complementary. Pancake work in Accessory, then 5 min at the wall.' },
 
   // Week 10 — lighter, re-checks, first long run
-  '2026-11-23': { test: 'A' },
+  '2026-11-23': { test: 'B', tests: { accessory: T_HANG }, note: 'Strength B at the block numbers. Max dead hang in Accessory.' },
   '2026-11-24': { bike: 40, tests: { accessory: T_MOB }, note: 'Re-check: pancake, knee-to-wall, toe touch in Accessory, against 3 Nov.' },
   '2026-11-25': { theme: 'Re-check — power & handstand', tests: { main: T_POWER, accessory: ['handstand'] },
     note: 'Power re-check, same order as 4 Nov. Then the handstand check in Accessory.' },
-  '2026-11-26': { test: 'B', tests: { accessory: T_HANG }, note: 'Strength B at the block numbers. Max dead hang in Accessory.' },
+  '2026-11-26': { test: 'A' },
   '2026-11-27': { dayType: 'light', theme: 'Light — handstand',
     note: 'Light day in place of the bike. Handstand in Accessory, long holds in Mobility.' },
   '2026-11-28': { dayType: 'z2-bike', bike: 40, note: 'Easy bike instead of the 4x4 — tomorrow is the long run. Pancake work after.' },
@@ -344,11 +346,11 @@ const SPECIAL = {
     note: 'The first long easy run of the plan, in place of a bike. 60 min under 153, with the fixed-HR window inside it (minutes 10–40 at avg ~148). Raining? Move it to the next dry day and bike today.' },
 
   // Week 14 — final, planned around Christmas
-  '2026-12-21': { test: 'A', note: 'Final week. Strength A at the final numbers, every prescribed set in one session.' },
+  '2026-12-21': { test: 'B', tests: { accessory: T_HANG }, theme: 'Strength B — final', note: 'Final week. Strength B at the final numbers, every prescribed set in one session. Max dead hang in Accessory.' },
   '2026-12-22': { dayType: 'z2-run', theme: '10 km under 153', tenK: true, load: 'test' },
   '2026-12-23': { theme: 'Final — power & handstand', load: 'test', tests: { main: T_POWER, accessory: ['handstand'] },
     note: 'Final power tests, same order as 4 Nov. Then the handstand check.' },
-  '2026-12-24': { test: 'B', tests: { accessory: T_HANG }, theme: 'Strength B — final', note: 'Final Strength B. Max dead hang in Accessory.' },
+  '2026-12-24': { test: 'A', theme: 'Strength A — final', note: 'Final Strength A, every prescribed set in one session.' },
   '2026-12-25': { dayType: 'light', theme: 'Christmas — light + mobility tests', load: 'test', tests: { accessory: T_MOB },
     note: 'Christmas Day. The pancake and mobility tests in Accessory if the morning allows — otherwise Sunday.' },
   '2026-12-26': { dayType: 'z2-bike', bike: 40, note: 'Easy bike. Pancake work after.' },
@@ -361,7 +363,7 @@ const TYPE_BY_DOW = { monday: 'strength-a', tuesday: 'z2-bike', wednesday: 'plyo
 // Nov–Dec default order. Any day can be swapped (rain, sore legs); the
 // skill travels with the session. Spacing: A and B never on consecutive
 // days; no power or 4x4 the day after heavy legs.
-const TYPE_BY_DOW_ND = { monday: 'strength-a', tuesday: 'z2-bike', wednesday: 'plyo-power', thursday: 'strength-b', friday: 'z2-bike', saturday: 'quality-run', sunday: 'light' };
+const TYPE_BY_DOW_ND = { monday: 'strength-b', tuesday: 'z2-bike', wednesday: 'plyo-power', thursday: 'strength-a', friday: 'z2-bike', saturday: 'quality-run', sunday: 'light' };
 const THEME = { 'strength-a': 'Strength A', 'z2-bike': 'Zone 2 bike', 'plyo-power': 'Plyo · Power · Sprints', 'z2-run': 'Zone 2 long run',
   'strength-b': 'Strength B', 'quality-run': 'Intervals / Tempo', 'light': 'Light', 'aerobic-test': 'Aerobic retest' };
 
@@ -404,6 +406,7 @@ for (let k = FROM; k <= TO; k = add(k, 1)) {
     // The light day's pancake block ends with 5 min of wall handstand, so a
     // default week reaches handstand x3 (Wed, Fri, Sun).
     if (dayType === 'light' && day.skillLine === 'pancake-hips') day.skillFinisher = 'handstand';
+    if (sp.blockMinutes) day.blockMinutes = sp.blockMinutes;
   }
   let mfp = null, note = '';
   const w = wk.n;
@@ -480,13 +483,13 @@ const goalTargets = {
 
 // Strength + engine targets in the prose shape Progress already parses.
 const targets = [
-  { metric: 'Squat 3x5',              from: '63.5x8 (Oct)',             to: '65 by 23 Nov · 67.5 by 21 Dec' },
-  { metric: 'Deadlift 3x5',           from: '98x4 (Oct)',               to: '95 by 26 Nov · 100 by 24 Dec, clean sets only' },
-  { metric: 'Incline bench 3x5',      from: '59.5x5 (Oct)',             to: '60 by 23 Nov · 62.5 by 21 Dec' },
-  { metric: 'Overhead press 3x5',     from: '35x6 (Oct)',               to: '36 by 26 Nov · 38.5 by 24 Dec' },
-  { metric: 'Pull-ups',               from: '7/6/5/5 strict',           to: '3x7 by 23 Nov · 3x8 by 21 Dec' },
-  { metric: 'Dips',                   from: '+10kg x8',                 to: '3x6 +12.5kg by 26 Nov · 3x6 +15kg by 24 Dec' },
-  { metric: 'Dead hang',              from: '52s',                      to: '75s by 26 Nov · 90s by 24 Dec' },
+  { metric: 'Squat 3x5',              from: '63.5x8 (Oct)',             to: '65 by 26 Nov · 67.5 by 24 Dec' },
+  { metric: 'Deadlift 3x5',           from: '98x4 (Oct)',               to: '95 by 23 Nov · 100 by 21 Dec, clean sets only' },
+  { metric: 'Incline bench 3x5',      from: '59.5x5 (Oct)',             to: '60 by 26 Nov · 62.5 by 24 Dec' },
+  { metric: 'Overhead press 3x5',     from: '35x6 (Oct)',               to: '36 by 23 Nov · 38.5 by 21 Dec' },
+  { metric: 'Pull-ups',               from: '7/6/5/5 strict',           to: '3x7 by 26 Nov · 3x8 by 24 Dec' },
+  { metric: 'Dips',                   from: '+10kg x8',                 to: '3x6 +12.5kg by 23 Nov · 3x6 +15kg by 21 Dec' },
+  { metric: 'Dead hang',              from: '52s',                      to: '75s by 23 Nov · 90s by 21 Dec' },
   { metric: 'Fixed-HR 30min (avg 148)', from: '4.40km (23 Sep)',        to: '4.66 inside the 29 Nov long run · 4.80 by 22 Dec' },
   { metric: '10km continuous',        from: 'not attempted',            to: 'under 153 the whole way, 22 Dec' },
 ];
@@ -538,13 +541,22 @@ const header = `// ────────────────────�
 // GENERATED by tools/build-q4-plan.js — edit the tables there and re-run,
 // don't hand-edit the days below.
 //
+// Revision 2 Nov 2026 (seedVersion 9) — week 7 reshuffled, B before A:
+//   - Default order is now Mon B · Thu A (A ran last on 27 Oct), weeks 7–14;
+//     the re-check and final weeks swap with it (B + hang 23 Nov / 21 Dec,
+//     A 26 Nov / 24 Dec).
+//   - 2 Nov Strength B with 30 min of Complementary + Mobility and the hang
+//     baseline; 3 Nov a 75 min Zone 2 bike + mobility tests; 4 Nov power
+//     tests + handstand check; 5 Nov Strength A with the max pull-up set.
+//   - Week 7 squat 65 and deadlift 92.5 (Oct actuals: 63.5x8, 98x4).
+//   - SPECIAL[date].blockMinutes overrides a day's block minutes.
 // Revision 30 Oct 2026 (seedVersion 8) — the Nov–Dec plan, weeks 7–14:
 //   - Days of ~75–90 min: day.blockMinutes sizes each block (0 drops one).
 //   - Three skills pushed — handstand, pancake/hips, dead hang. Each session
 //     carries one (Strength A/B hang · Tue bike pancake · Wed power and Fri
 //     bike handstand · Sat 4x4 and Sun light pancake). Weekly target in
 //     quarter.weeklySkillTargets: handstand x3, pancake x3, hang x2.
-//   - Default order Mon A · Tue bike · Wed power + ball/reaction · Thu B ·
+//   - Default order (until v9) Mon A · Tue bike · Wed power + ball/reaction · Thu B ·
 //     Fri bike · Sat 4x4 · Sun light; days swap freely.
 //   - 2–8 Nov is the baseline inside normal sessions; 23–29 Nov lighter with
 //     re-checks and the first long easy run (29 Nov); 22 Dec 10 km.

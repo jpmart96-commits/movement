@@ -120,7 +120,7 @@ test('migration: old rung positions move onto the rewritten ladders; the pistol 
 
 test('the plan: 27 Sep – 27 Dec, retest weeks end every block, Christmas is light', () => {
   const plan = MonthPlan.load();
-  assert.equal(plan.seedVersion, 8);
+  assert.equal(plan.seedVersion, 9);
   assert.equal(plan.quarter.from, '2026-09-27');
   assert.equal(plan.blockEnd, '2026-12-27');
   const testDays = plan.days.filter(d => d.tests).map(d => d.date);

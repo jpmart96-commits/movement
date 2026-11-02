@@ -172,12 +172,13 @@ const WEEK_SCAFFOLD_TYPES = {
 // reach every key in WEEK_SCAFFOLD, weekdays and day types alike.
 const WEEK_SCAFFOLD = {
   ...WEEK_SCAFFOLD_TYPES,
-  monday:    { ...WEEK_SCAFFOLD_TYPES['strength-a'],  dayType: 'strength-a' },
+  // From 2 Nov 2026: Strength B on Monday, A on Thursday.
+  monday:    { ...WEEK_SCAFFOLD_TYPES['strength-b'],  dayType: 'strength-b' },
   tuesday:   { ...WEEK_SCAFFOLD_TYPES['z2-bike'],     dayType: 'z2-bike' },
   wednesday: { ...WEEK_SCAFFOLD_TYPES['plyo-power'],  dayType: 'plyo-power' },
-  // Nov–Dec 2026 default order: Strength B on Thursday, the second bike on
+  // Nov–Dec 2026 default order: Strength A on Thursday, the second bike on
   // Friday (long runs are monthly and take a bike's place).
-  thursday:  { ...WEEK_SCAFFOLD_TYPES['strength-b'],  dayType: 'strength-b' },
+  thursday:  { ...WEEK_SCAFFOLD_TYPES['strength-a'],  dayType: 'strength-a' },
   friday:    { ...WEEK_SCAFFOLD_TYPES['z2-bike'],     dayType: 'z2-bike' },
   saturday:  { ...WEEK_SCAFFOLD_TYPES['quality-run'], dayType: 'quality-run' },
   sunday:    { ...WEEK_SCAFFOLD_TYPES['light'],       dayType: 'light' },

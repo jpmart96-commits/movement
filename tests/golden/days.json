@@ -2682,8 +2682,8 @@
       ]
     },
     "2026-11-02": {
-      "dayType": "strength-a",
-      "theme": "Strength A",
+      "dayType": "strength-b",
+      "theme": "Strength B — long warm-up",
       "minutes": 90,
       "coordDomain": "ball-reaction",
       "skillLine": "hang-project",
@@ -2693,20 +2693,20 @@
           "label": "Open",
           "minutes": 10,
           "exercises": [
-            { "id": "active-hang", "target": "3 × 30s", "sets": 3 },
-            { "id": "spinal-waves-standing", "target": "2 × 8", "sets": 2 },
-            { "id": "squat-knee-pump", "target": "2 × 6 each side", "sets": 2 },
+            { "id": "active-hang", "target": "2 × 20s", "sets": 2 },
+            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
+            { "id": "yoga-garland-pose", "target": "2 × 45s", "sets": 2 },
             { "id": "vertical-shake", "target": "2 min", "sets": 1 }
           ]
         },
         {
           "key": "complementary",
           "label": "Complementary — Ball & reaction",
-          "minutes": 10,
+          "minutes": 20,
           "exercises": [
-            { "id": "tennis-ball-floor", "target": "2 × 1 min", "sets": 2 },
-            { "id": "tennis-ball-dribble", "target": "2 × 1 min", "sets": 2 },
-            { "id": "tennis-ball-punch", "target": "2 × 1 min", "sets": 2 }
+            { "id": "tennis-ball-floor", "target": "4 × 1 min", "sets": 4 },
+            { "id": "tennis-ball-dribble", "target": "4 × 1 min", "sets": 4 },
+            { "id": "tennis-ball-punch", "target": "4 × 1 min", "sets": 4 }
           ]
         },
         {
@@ -2715,30 +2715,31 @@
           "minutes": 10,
           "exercises": [
             { "id": "worlds-greatest-stretch", "target": "5 reps each side", "sets": 1 },
-            { "id": "ankle-cars", "target": "8 reps each side", "sets": 1 },
             { "id": "shoulder-cars", "target": "5 reps each side", "sets": 1 },
-            { "id": "knee-over-toe-stretch", "target": "2 × 30s each side", "sets": 2 },
-            { "id": "shoulder-overhead-stretch", "target": "2 × 30s", "sets": 2 },
-            { "id": "banded-lateral-walk", "target": "2 × 12 steps each way", "sets": 2 }
+            { "id": "wrist-cars", "target": "8 reps", "sets": 1 },
+            { "id": "hamstring-pike", "target": "2 × 30s", "sets": 2 },
+            { "id": "bear-hug-stretch", "target": "2 × 30s", "sets": 2 },
+            { "id": "scap-pushups", "target": "2 × 10", "sets": 2 }
           ]
         },
         {
           "key": "main-focus:weights",
-          "label": "Strength A",
+          "label": "Strength B",
           "minutes": 45,
           "exercises": [
-            { "id": "squat", "target": "3 × 5 @ 62.5kg", "sets": 3, "loadKg": 62.5 },
-            { "id": "incline-bench", "target": "3 × 5 @ 57.5kg", "sets": 3, "loadKg": 57.5 },
-            { "id": "pull-up", "target": "4 × 5", "sets": 4 },
-            { "id": "toes-to-bar", "target": "3 × 10", "sets": 3 }
+            { "id": "deadlift", "target": "3 × 5 @ 92.5kg", "sets": 3, "loadKg": 92.5 },
+            { "id": "overhead-press", "target": "3 × 5 @ 35kg", "sets": 3, "loadKg": 35 },
+            { "id": "cable-row", "target": "3 × 8 @ 54kg", "sets": 3, "loadKg": 54 },
+            { "id": "triceps-dip", "target": "3 × 6 +10kg", "sets": 3, "loadKg": 10 },
+            { "id": "farmers-walk", "target": "3 × 40m · RPE 8", "sets": 3 }
           ]
         },
         {
           "key": "accessory",
-          "label": "Skill check",
-          "minutes": 15,
+          "label": "Tests — grip & hang",
+          "minutes": 5,
           "exercises": [
-            { "id": "hs-wall-plank", "target": "Check: Wall plank hold 30s", "sets": 1 }
+            { "id": "dead-hang", "target": "Test — record s", "sets": 1 }
           ]
         }
       ]
@@ -2746,7 +2747,7 @@
     "2026-11-03": {
       "dayType": "z2-bike",
       "theme": "Zone 2 bike",
-      "minutes": 90,
+      "minutes": 85,
       "coordDomain": "balance",
       "skillLine": "pancake-hips",
       "blocks": [
@@ -2764,25 +2765,25 @@
         {
           "key": "complementary",
           "label": "Complementary — Balance",
-          "minutes": 5,
+          "minutes": 0,
           "exercises": [
-            { "id": "edge-walk-head-tilt", "target": "2 × 5m", "sets": 2 },
-            { "id": "edge-walk-turning", "target": "2 × 5m", "sets": 2 },
+            { "id": "edge-walk-head-tilt", "target": "1 × 5m", "sets": 1 },
+            { "id": "edge-walk-turning", "target": "1 × 5m", "sets": 1 },
             { "id": "edge-sl-eyes-closed-taps", "target": "8 reps each side", "sets": 1 }
           ]
         },
         {
           "key": "main-focus:cardio",
           "label": "Zone 2 bike",
-          "minutes": 45,
+          "minutes": 60,
           "exercises": [
-            { "id": "z2-cycling", "target": "35 min at 134–153 · 5 min spin-up · 5 min easy spin", "sets": 1 }
+            { "id": "z2-cycling", "target": "65 min at 134–153 · 5 min spin-up · 5 min easy spin", "sets": 1 }
           ]
         },
         {
           "key": "accessory",
           "label": "Tests — grip & hang",
-          "minutes": 30,
+          "minutes": 15,
           "exercises": [
             { "id": "ankle-dorsiflexion", "target": "Test — record cm", "sets": 1 },
             { "id": "pancake", "target": "Test — record cm", "sets": 1 },
@@ -2793,7 +2794,7 @@
     },
     "2026-11-04": {
       "dayType": "plyo-power",
-      "theme": "Baseline — power & speed",
+      "theme": "Baseline — power & handstand",
       "minutes": 90,
       "coordDomain": "ball-reaction",
       "skillLine": "handstand",
@@ -2847,21 +2848,17 @@
         },
         {
           "key": "accessory",
-          "label": "Accessory & Skill — Handstand",
+          "label": "Skill check",
           "minutes": 25,
           "exercises": [
-            { "id": "wrist-prep", "target": "3:30", "sets": 1 },
-            { "id": "slingshot-rebound-plank", "target": "3 × 8", "sets": 3 },
-            { "id": "hs-wall-plank", "target": "5 × 30s", "sets": 5 },
-            { "id": "pike-pushup", "target": "3 × 6", "sets": 3 },
-            { "id": "front-line-drill", "target": "5 × 30s", "sets": 5 }
+            { "id": "hs-wall-plank", "target": "Check: Wall plank hold 30s", "sets": 1 }
           ]
         }
       ]
     },
     "2026-11-05": {
-      "dayType": "strength-b",
-      "theme": "Strength B",
+      "dayType": "strength-a",
+      "theme": "Strength A",
       "minutes": 90,
       "coordDomain": "objects",
       "skillLine": "hang-project",
@@ -2871,9 +2868,9 @@
           "label": "Open",
           "minutes": 10,
           "exercises": [
-            { "id": "active-hang", "target": "2 × 20s", "sets": 2 },
-            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
-            { "id": "yoga-garland-pose", "target": "2 × 45s", "sets": 2 },
+            { "id": "active-hang", "target": "3 × 30s", "sets": 3 },
+            { "id": "spinal-waves-standing", "target": "2 × 8", "sets": 2 },
+            { "id": "squat-knee-pump", "target": "2 × 6 each side", "sets": 2 },
             { "id": "vertical-shake", "target": "2 min", "sets": 1 }
           ]
         },
@@ -2893,31 +2890,32 @@
           "minutes": 10,
           "exercises": [
             { "id": "worlds-greatest-stretch", "target": "5 reps each side", "sets": 1 },
+            { "id": "ankle-cars", "target": "8 reps each side", "sets": 1 },
             { "id": "shoulder-cars", "target": "5 reps each side", "sets": 1 },
-            { "id": "wrist-cars", "target": "8 reps", "sets": 1 },
-            { "id": "hamstring-pike", "target": "2 × 30s", "sets": 2 },
-            { "id": "bear-hug-stretch", "target": "2 × 30s", "sets": 2 },
-            { "id": "scap-pushups", "target": "2 × 10", "sets": 2 }
+            { "id": "knee-over-toe-stretch", "target": "2 × 30s each side", "sets": 2 },
+            { "id": "shoulder-overhead-stretch", "target": "2 × 30s", "sets": 2 },
+            { "id": "banded-lateral-walk", "target": "2 × 12 steps each way", "sets": 2 }
           ]
         },
         {
           "key": "main-focus:weights",
-          "label": "Strength B",
+          "label": "Strength A",
           "minutes": 45,
           "exercises": [
-            { "id": "deadlift", "target": "3 × 5 @ 90kg", "sets": 3, "loadKg": 90 },
-            { "id": "overhead-press", "target": "3 × 5 @ 35kg", "sets": 3, "loadKg": 35 },
-            { "id": "cable-row", "target": "3 × 8 @ 54kg", "sets": 3, "loadKg": 54 },
-            { "id": "triceps-dip", "target": "3 × 6 +10kg", "sets": 3, "loadKg": 10 },
-            { "id": "farmers-walk", "target": "3 × 40m · RPE 8", "sets": 3 }
+            { "id": "squat", "target": "3 × 5 @ 65kg", "sets": 3, "loadKg": 65 },
+            { "id": "incline-bench", "target": "3 × 5 @ 57.5kg", "sets": 3, "loadKg": 57.5 },
+            { "id": "pull-up", "target": "4 × 5", "sets": 4 },
+            { "id": "toes-to-bar", "target": "3 × 10", "sets": 3 }
           ]
         },
         {
           "key": "accessory",
-          "label": "Tests — grip & hang",
+          "label": "Accessory & Skill — Hang project",
           "minutes": 15,
           "exercises": [
-            { "id": "dead-hang", "target": "Test — record s", "sets": 1 }
+            { "id": "dead-hang", "target": "5 × 45s", "sets": 5 },
+            { "id": "one-arm-passive-hang", "target": "3 × 30s each side", "sets": 3 },
+            { "id": "switch-grip-hang-beginner", "target": "3 × 30s", "sets": 3 }
           ]
         }
       ]
@@ -3119,8 +3117,8 @@
       ]
     },
     "2026-11-09": {
-      "dayType": "strength-a",
-      "theme": "Strength A",
+      "dayType": "strength-b",
+      "theme": "Strength B",
       "minutes": 90,
       "coordDomain": "balance",
       "skillLine": "hang-project",
@@ -3130,9 +3128,9 @@
           "label": "Open",
           "minutes": 10,
           "exercises": [
-            { "id": "active-hang", "target": "3 × 30s", "sets": 3 },
-            { "id": "spinal-waves-standing", "target": "2 × 8", "sets": 2 },
-            { "id": "squat-knee-pump", "target": "2 × 6 each side", "sets": 2 },
+            { "id": "active-hang", "target": "2 × 20s", "sets": 2 },
+            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
+            { "id": "yoga-garland-pose", "target": "2 × 45s", "sets": 2 },
             { "id": "vertical-shake", "target": "2 min", "sets": 1 }
           ]
         },
@@ -3151,23 +3149,24 @@
           "label": "Mobility & Flexibility",
           "minutes": 10,
           "exercises": [
-            { "id": "bear-crawl", "target": "2 × 15m forward and back", "sets": 2 },
-            { "id": "ankle-cars", "target": "8 reps each side", "sets": 1 },
+            { "id": "inchworm", "target": "2 × 5", "sets": 2 },
+            { "id": "wrist-cars", "target": "8 reps", "sets": 1 },
             { "id": "hip-cars", "target": "5 reps each side", "sets": 1 },
-            { "id": "knee-over-toe-stretch", "target": "2 × 30s each side", "sets": 2 },
-            { "id": "scapula-mobilization-routine", "target": "2 × 8", "sets": 2 },
+            { "id": "hamstring-pike", "target": "2 × 30s", "sets": 2 },
+            { "id": "shoulder-overhead-stretch", "target": "2 × 30s", "sets": 2 },
             { "id": "glute-bridge-bw", "target": "2 × 12", "sets": 2 }
           ]
         },
         {
           "key": "main-focus:weights",
-          "label": "Strength A",
+          "label": "Strength B",
           "minutes": 45,
           "exercises": [
-            { "id": "squat", "target": "3 × 5 @ 65kg", "sets": 3, "loadKg": 65 },
-            { "id": "incline-bench", "target": "3 × 5 @ 60kg", "sets": 3, "loadKg": 60 },
-            { "id": "pull-up", "target": "4 × 6", "sets": 4 },
-            { "id": "toes-to-bar", "target": "3 × 10", "sets": 3 }
+            { "id": "deadlift", "target": "3 × 5 @ 92.5kg", "sets": 3, "loadKg": 92.5 },
+            { "id": "overhead-press", "target": "3 × 5 @ 35kg", "sets": 3, "loadKg": 35 },
+            { "id": "cable-row", "target": "3 × 8 @ 55kg", "sets": 3, "loadKg": 55 },
+            { "id": "triceps-dip", "target": "3 × 7 +10kg", "sets": 3, "loadKg": 10 },
+            { "id": "farmers-walk", "target": "3 × 40m · RPE 8", "sets": 3 }
           ]
         },
         {
@@ -3299,8 +3298,8 @@
       ]
     },
     "2026-11-12": {
-      "dayType": "strength-b",
-      "theme": "Strength B",
+      "dayType": "strength-a",
+      "theme": "Strength A",
       "minutes": 90,
       "coordDomain": "movement",
       "skillLine": "hang-project",
@@ -3310,9 +3309,9 @@
           "label": "Open",
           "minutes": 10,
           "exercises": [
-            { "id": "active-hang", "target": "2 × 20s", "sets": 2 },
-            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
-            { "id": "yoga-garland-pose", "target": "2 × 45s", "sets": 2 },
+            { "id": "active-hang", "target": "3 × 30s", "sets": 3 },
+            { "id": "spinal-waves-standing", "target": "2 × 8", "sets": 2 },
+            { "id": "squat-knee-pump", "target": "2 × 6 each side", "sets": 2 },
             { "id": "vertical-shake", "target": "2 min", "sets": 1 }
           ]
         },
@@ -3332,23 +3331,22 @@
           "minutes": 10,
           "exercises": [
             { "id": "worlds-greatest-stretch", "target": "5 reps each side", "sets": 1 },
-            { "id": "wrist-cars", "target": "8 reps", "sets": 1 },
+            { "id": "ankle-cars", "target": "8 reps each side", "sets": 1 },
             { "id": "hip-cars", "target": "5 reps each side", "sets": 1 },
-            { "id": "hamstring-pike", "target": "2 × 30s", "sets": 2 },
-            { "id": "shoulder-overhead-stretch", "target": "2 × 30s", "sets": 2 },
+            { "id": "knee-over-toe-stretch", "target": "2 × 30s each side", "sets": 2 },
+            { "id": "scapula-mobilization-routine", "target": "2 × 8", "sets": 2 },
             { "id": "glute-bridge-bw", "target": "2 × 12", "sets": 2 }
           ]
         },
         {
           "key": "main-focus:weights",
-          "label": "Strength B",
+          "label": "Strength A",
           "minutes": 45,
           "exercises": [
-            { "id": "deadlift", "target": "3 × 5 @ 92.5kg", "sets": 3, "loadKg": 92.5 },
-            { "id": "overhead-press", "target": "3 × 5 @ 35kg", "sets": 3, "loadKg": 35 },
-            { "id": "cable-row", "target": "3 × 8 @ 55kg", "sets": 3, "loadKg": 55 },
-            { "id": "triceps-dip", "target": "3 × 7 +10kg", "sets": 3, "loadKg": 10 },
-            { "id": "farmers-walk", "target": "3 × 40m · RPE 8", "sets": 3 }
+            { "id": "squat", "target": "3 × 5 @ 65kg", "sets": 3, "loadKg": 65 },
+            { "id": "incline-bench", "target": "3 × 5 @ 60kg", "sets": 3, "loadKg": 60 },
+            { "id": "pull-up", "target": "4 × 6", "sets": 4 },
+            { "id": "toes-to-bar", "target": "3 × 10", "sets": 3 }
           ]
         },
         {
@@ -3559,8 +3557,8 @@
       ]
     },
     "2026-11-16": {
-      "dayType": "strength-a",
-      "theme": "Strength A",
+      "dayType": "strength-b",
+      "theme": "Strength B",
       "minutes": 90,
       "coordDomain": "stick",
       "skillLine": "hang-project",
@@ -3570,9 +3568,9 @@
           "label": "Open",
           "minutes": 10,
           "exercises": [
-            { "id": "active-hang", "target": "3 × 30s", "sets": 3 },
-            { "id": "spinal-waves-standing", "target": "2 × 8", "sets": 2 },
-            { "id": "squat-knee-pump", "target": "2 × 6 each side", "sets": 2 },
+            { "id": "active-hang", "target": "2 × 20s", "sets": 2 },
+            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
+            { "id": "yoga-garland-pose", "target": "2 × 45s", "sets": 2 },
             { "id": "vertical-shake", "target": "2 min", "sets": 1 }
           ]
         },
@@ -3591,23 +3589,24 @@
           "label": "Mobility & Flexibility",
           "minutes": 10,
           "exercises": [
-            { "id": "inchworm", "target": "2 × 5", "sets": 2 },
-            { "id": "ankle-cars", "target": "8 reps each side", "sets": 1 },
-            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
-            { "id": "knee-over-toe-stretch", "target": "2 × 30s each side", "sets": 2 },
-            { "id": "chest-doorway-stretch", "target": "2 × 30s", "sets": 2 },
-            { "id": "dead-bug", "target": "2 × 8 each side", "sets": 2 }
+            { "id": "bear-crawl", "target": "2 × 15m forward and back", "sets": 2 },
+            { "id": "hip-cars", "target": "5 reps each side", "sets": 1 },
+            { "id": "shoulder-cars", "target": "5 reps each side", "sets": 1 },
+            { "id": "hamstring-pike", "target": "2 × 30s", "sets": 2 },
+            { "id": "scapula-mobilization-routine", "target": "2 × 8", "sets": 2 },
+            { "id": "bird-dog", "target": "2 × 8 each side", "sets": 2 }
           ]
         },
         {
           "key": "main-focus:weights",
-          "label": "Strength A",
+          "label": "Strength B",
           "minutes": 45,
           "exercises": [
-            { "id": "squat", "target": "3 × 5 @ 65kg", "sets": 3, "loadKg": 65 },
-            { "id": "incline-bench", "target": "3 × 5 @ 60kg", "sets": 3, "loadKg": 60 },
-            { "id": "pull-up", "target": "3 × 7", "sets": 3 },
-            { "id": "toes-to-bar", "target": "3 × 12", "sets": 3 }
+            { "id": "deadlift", "target": "3 × 5 @ 95kg", "sets": 3, "loadKg": 95 },
+            { "id": "overhead-press", "target": "3 × 5 @ 36kg", "sets": 3, "loadKg": 36 },
+            { "id": "cable-row", "target": "3 × 8 @ 56kg", "sets": 3, "loadKg": 56 },
+            { "id": "triceps-dip", "target": "3 × 6 +12.5kg", "sets": 3, "loadKg": 12.5 },
+            { "id": "farmers-walk", "target": "3 × 40m · RPE 8", "sets": 3 }
           ]
         },
         {
@@ -3739,8 +3738,8 @@
       ]
     },
     "2026-11-19": {
-      "dayType": "strength-b",
-      "theme": "Strength B",
+      "dayType": "strength-a",
+      "theme": "Strength A",
       "minutes": 90,
       "coordDomain": "vision",
       "skillLine": "hang-project",
@@ -3750,9 +3749,9 @@
           "label": "Open",
           "minutes": 10,
           "exercises": [
-            { "id": "active-hang", "target": "2 × 20s", "sets": 2 },
-            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
-            { "id": "yoga-garland-pose", "target": "2 × 45s", "sets": 2 },
+            { "id": "active-hang", "target": "3 × 30s", "sets": 3 },
+            { "id": "spinal-waves-standing", "target": "2 × 8", "sets": 2 },
+            { "id": "squat-knee-pump", "target": "2 × 6 each side", "sets": 2 },
             { "id": "vertical-shake", "target": "2 min", "sets": 1 }
           ]
         },
@@ -3771,24 +3770,23 @@
           "label": "Mobility & Flexibility",
           "minutes": 10,
           "exercises": [
-            { "id": "bear-crawl", "target": "2 × 15m forward and back", "sets": 2 },
-            { "id": "hip-cars", "target": "5 reps each side", "sets": 1 },
-            { "id": "shoulder-cars", "target": "5 reps each side", "sets": 1 },
-            { "id": "hamstring-pike", "target": "2 × 30s", "sets": 2 },
-            { "id": "scapula-mobilization-routine", "target": "2 × 8", "sets": 2 },
-            { "id": "bird-dog", "target": "2 × 8 each side", "sets": 2 }
+            { "id": "inchworm", "target": "2 × 5", "sets": 2 },
+            { "id": "ankle-cars", "target": "8 reps each side", "sets": 1 },
+            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
+            { "id": "knee-over-toe-stretch", "target": "2 × 30s each side", "sets": 2 },
+            { "id": "chest-doorway-stretch", "target": "2 × 30s", "sets": 2 },
+            { "id": "dead-bug", "target": "2 × 8 each side", "sets": 2 }
           ]
         },
         {
           "key": "main-focus:weights",
-          "label": "Strength B",
+          "label": "Strength A",
           "minutes": 45,
           "exercises": [
-            { "id": "deadlift", "target": "3 × 5 @ 95kg", "sets": 3, "loadKg": 95 },
-            { "id": "overhead-press", "target": "3 × 5 @ 36kg", "sets": 3, "loadKg": 36 },
-            { "id": "cable-row", "target": "3 × 8 @ 56kg", "sets": 3, "loadKg": 56 },
-            { "id": "triceps-dip", "target": "3 × 6 +12.5kg", "sets": 3, "loadKg": 12.5 },
-            { "id": "farmers-walk", "target": "3 × 40m · RPE 8", "sets": 3 }
+            { "id": "squat", "target": "3 × 5 @ 65kg", "sets": 3, "loadKg": 65 },
+            { "id": "incline-bench", "target": "3 × 5 @ 60kg", "sets": 3, "loadKg": 60 },
+            { "id": "pull-up", "target": "3 × 7", "sets": 3 },
+            { "id": "toes-to-bar", "target": "3 × 12", "sets": 3 }
           ]
         },
         {
@@ -4000,8 +3998,8 @@
       ]
     },
     "2026-11-23": {
-      "dayType": "strength-a",
-      "theme": "Strength A",
+      "dayType": "strength-b",
+      "theme": "Strength B",
       "minutes": 90,
       "coordDomain": "objects",
       "skillLine": "hang-project",
@@ -4011,9 +4009,9 @@
           "label": "Open",
           "minutes": 10,
           "exercises": [
-            { "id": "active-hang", "target": "3 × 30s", "sets": 3 },
-            { "id": "spinal-waves-standing", "target": "2 × 8", "sets": 2 },
-            { "id": "squat-knee-pump", "target": "2 × 6 each side", "sets": 2 },
+            { "id": "active-hang", "target": "2 × 20s", "sets": 2 },
+            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
+            { "id": "yoga-garland-pose", "target": "2 × 45s", "sets": 2 },
             { "id": "vertical-shake", "target": "2 min", "sets": 1 }
           ]
         },
@@ -4032,33 +4030,32 @@
           "label": "Mobility & Flexibility",
           "minutes": 10,
           "exercises": [
-            { "id": "get-up-squat-stand", "target": "2 × 5", "sets": 2 },
-            { "id": "ankle-cars", "target": "8 reps each side", "sets": 1 },
-            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
-            { "id": "ankle-dorsiflexion", "target": "2 × 30s", "sets": 2 },
+            { "id": "crab-walk", "target": "2 × 15m", "sets": 2 },
+            { "id": "shoulder-cars", "target": "5 reps each side", "sets": 1 },
+            { "id": "wrist-cars", "target": "8 reps", "sets": 1 },
+            { "id": "single-leg-hamstring-stretch", "target": "2 × 30s each side", "sets": 2 },
             { "id": "yoga-thread-needle", "target": "2 × 30s", "sets": 2 },
-            { "id": "scap-pushups", "target": "2 × 10", "sets": 2 }
+            { "id": "dead-bug", "target": "2 × 8 each side", "sets": 2 }
           ]
         },
         {
           "key": "main-focus:weights",
-          "label": "Strength A",
+          "label": "Strength B",
           "minutes": 45,
           "exercises": [
-            { "id": "squat", "target": "3 × 5 @ 65kg", "sets": 3, "loadKg": 65 },
-            { "id": "incline-bench", "target": "3 × 5 @ 60kg", "sets": 3, "loadKg": 60 },
-            { "id": "pull-up", "target": "3 × 7", "sets": 3 },
-            { "id": "toes-to-bar", "target": "2 × 8", "sets": 2 }
+            { "id": "deadlift", "target": "3 × 5 @ 95kg", "sets": 3, "loadKg": 95 },
+            { "id": "overhead-press", "target": "3 × 5 @ 36kg", "sets": 3, "loadKg": 36 },
+            { "id": "cable-row", "target": "2 × 8 @ 54kg", "sets": 2, "loadKg": 54 },
+            { "id": "triceps-dip", "target": "3 × 6 +12.5kg", "sets": 3, "loadKg": 12.5 },
+            { "id": "farmers-walk", "target": "2 × 40m · RPE 8", "sets": 2 }
           ]
         },
         {
           "key": "accessory",
-          "label": "Accessory & Skill — Hang project",
+          "label": "Tests — grip & hang",
           "minutes": 15,
           "exercises": [
-            { "id": "dead-hang", "target": "5 × 45s", "sets": 5 },
-            { "id": "one-arm-passive-hang", "target": "3 × 30s each side", "sets": 3 },
-            { "id": "switch-grip-hang-beginner", "target": "3 × 30s", "sets": 3 }
+            { "id": "dead-hang", "target": "Test — record s", "sets": 1 }
           ]
         }
       ]
@@ -4176,8 +4173,8 @@
       ]
     },
     "2026-11-26": {
-      "dayType": "strength-b",
-      "theme": "Strength B",
+      "dayType": "strength-a",
+      "theme": "Strength A",
       "minutes": 90,
       "coordDomain": "ball-reaction",
       "skillLine": "hang-project",
@@ -4187,9 +4184,9 @@
           "label": "Open",
           "minutes": 10,
           "exercises": [
-            { "id": "active-hang", "target": "2 × 20s", "sets": 2 },
-            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
-            { "id": "yoga-garland-pose", "target": "2 × 45s", "sets": 2 },
+            { "id": "active-hang", "target": "3 × 30s", "sets": 3 },
+            { "id": "spinal-waves-standing", "target": "2 × 8", "sets": 2 },
+            { "id": "squat-knee-pump", "target": "2 × 6 each side", "sets": 2 },
             { "id": "vertical-shake", "target": "2 min", "sets": 1 }
           ]
         },
@@ -4208,32 +4205,33 @@
           "label": "Mobility & Flexibility",
           "minutes": 10,
           "exercises": [
-            { "id": "crab-walk", "target": "2 × 15m", "sets": 2 },
-            { "id": "shoulder-cars", "target": "5 reps each side", "sets": 1 },
-            { "id": "wrist-cars", "target": "8 reps", "sets": 1 },
-            { "id": "single-leg-hamstring-stretch", "target": "2 × 30s each side", "sets": 2 },
+            { "id": "get-up-squat-stand", "target": "2 × 5", "sets": 2 },
+            { "id": "ankle-cars", "target": "8 reps each side", "sets": 1 },
+            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
+            { "id": "ankle-dorsiflexion", "target": "2 × 30s", "sets": 2 },
             { "id": "yoga-thread-needle", "target": "2 × 30s", "sets": 2 },
-            { "id": "dead-bug", "target": "2 × 8 each side", "sets": 2 }
+            { "id": "scap-pushups", "target": "2 × 10", "sets": 2 }
           ]
         },
         {
           "key": "main-focus:weights",
-          "label": "Strength B",
+          "label": "Strength A",
           "minutes": 45,
           "exercises": [
-            { "id": "deadlift", "target": "3 × 5 @ 95kg", "sets": 3, "loadKg": 95 },
-            { "id": "overhead-press", "target": "3 × 5 @ 36kg", "sets": 3, "loadKg": 36 },
-            { "id": "cable-row", "target": "2 × 8 @ 54kg", "sets": 2, "loadKg": 54 },
-            { "id": "triceps-dip", "target": "3 × 6 +12.5kg", "sets": 3, "loadKg": 12.5 },
-            { "id": "farmers-walk", "target": "2 × 40m · RPE 8", "sets": 2 }
+            { "id": "squat", "target": "3 × 5 @ 65kg", "sets": 3, "loadKg": 65 },
+            { "id": "incline-bench", "target": "3 × 5 @ 60kg", "sets": 3, "loadKg": 60 },
+            { "id": "pull-up", "target": "3 × 7", "sets": 3 },
+            { "id": "toes-to-bar", "target": "2 × 8", "sets": 2 }
           ]
         },
         {
           "key": "accessory",
-          "label": "Tests — grip & hang",
+          "label": "Accessory & Skill — Hang project",
           "minutes": 15,
           "exercises": [
-            { "id": "dead-hang", "target": "Test — record s", "sets": 1 }
+            { "id": "dead-hang", "target": "5 × 45s", "sets": 5 },
+            { "id": "one-arm-passive-hang", "target": "2 × 30s each side", "sets": 2 },
+            { "id": "meat-hook-hang", "target": "2 × 30s each side", "sets": 2 }
           ]
         }
       ]
@@ -4420,8 +4418,8 @@
       ]
     },
     "2026-11-30": {
-      "dayType": "strength-a",
-      "theme": "Strength A",
+      "dayType": "strength-b",
+      "theme": "Strength B",
       "minutes": 90,
       "coordDomain": "movement",
       "skillLine": "hang-project",
@@ -4431,9 +4429,9 @@
           "label": "Open",
           "minutes": 10,
           "exercises": [
-            { "id": "active-hang", "target": "3 × 30s", "sets": 3 },
-            { "id": "spinal-waves-standing", "target": "2 × 8", "sets": 2 },
-            { "id": "squat-knee-pump", "target": "2 × 6 each side", "sets": 2 },
+            { "id": "active-hang", "target": "2 × 20s", "sets": 2 },
+            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
+            { "id": "yoga-garland-pose", "target": "2 × 45s", "sets": 2 },
             { "id": "vertical-shake", "target": "2 min", "sets": 1 }
           ]
         },
@@ -4453,22 +4451,23 @@
           "minutes": 10,
           "exercises": [
             { "id": "worlds-greatest-stretch", "target": "5 reps each side", "sets": 1 },
-            { "id": "shoulder-cars", "target": "5 reps each side", "sets": 1 },
+            { "id": "wrist-cars", "target": "8 reps", "sets": 1 },
             { "id": "hip-cars", "target": "5 reps each side", "sets": 1 },
-            { "id": "squat-knee-rotation-hold", "target": "2 × 30s each side", "sets": 2 },
-            { "id": "shoulder-overhead-stretch", "target": "2 × 30s", "sets": 2 },
-            { "id": "banded-lateral-walk", "target": "2 × 12 steps each way", "sets": 2 }
+            { "id": "hip-90-90-stretch", "target": "2 × 30s each side", "sets": 2 },
+            { "id": "bear-hug-stretch", "target": "2 × 30s", "sets": 2 },
+            { "id": "scap-pushups", "target": "2 × 10", "sets": 2 }
           ]
         },
         {
           "key": "main-focus:weights",
-          "label": "Strength A",
+          "label": "Strength B",
           "minutes": 45,
           "exercises": [
-            { "id": "squat", "target": "3 × 5 @ 65kg", "sets": 3, "loadKg": 65 },
-            { "id": "incline-bench", "target": "3 × 5 @ 60kg", "sets": 3, "loadKg": 60 },
-            { "id": "pull-up", "target": "4 × 7", "sets": 4 },
-            { "id": "toes-to-bar", "target": "3 × 12", "sets": 3 }
+            { "id": "deadlift", "target": "3 × 5 @ 95kg", "sets": 3, "loadKg": 95 },
+            { "id": "overhead-press", "target": "3 × 5 @ 37.5kg", "sets": 3, "loadKg": 37.5 },
+            { "id": "cable-row", "target": "3 × 8 @ 56kg", "sets": 3, "loadKg": 56 },
+            { "id": "triceps-dip", "target": "3 × 7 +12.5kg", "sets": 3, "loadKg": 12.5 },
+            { "id": "farmers-walk", "target": "3 × 40m · RPE 8", "sets": 3 }
           ]
         },
         {
@@ -4600,8 +4599,8 @@
       ]
     },
     "2026-12-03": {
-      "dayType": "strength-b",
-      "theme": "Strength B",
+      "dayType": "strength-a",
+      "theme": "Strength A",
       "minutes": 90,
       "coordDomain": "balance",
       "skillLine": "hang-project",
@@ -4611,9 +4610,9 @@
           "label": "Open",
           "minutes": 10,
           "exercises": [
-            { "id": "active-hang", "target": "2 × 20s", "sets": 2 },
-            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
-            { "id": "yoga-garland-pose", "target": "2 × 45s", "sets": 2 },
+            { "id": "active-hang", "target": "3 × 30s", "sets": 3 },
+            { "id": "spinal-waves-standing", "target": "2 × 8", "sets": 2 },
+            { "id": "squat-knee-pump", "target": "2 × 6 each side", "sets": 2 },
             { "id": "vertical-shake", "target": "2 min", "sets": 1 }
           ]
         },
@@ -4633,23 +4632,22 @@
           "minutes": 10,
           "exercises": [
             { "id": "worlds-greatest-stretch", "target": "5 reps each side", "sets": 1 },
-            { "id": "wrist-cars", "target": "8 reps", "sets": 1 },
+            { "id": "shoulder-cars", "target": "5 reps each side", "sets": 1 },
             { "id": "hip-cars", "target": "5 reps each side", "sets": 1 },
-            { "id": "hip-90-90-stretch", "target": "2 × 30s each side", "sets": 2 },
-            { "id": "bear-hug-stretch", "target": "2 × 30s", "sets": 2 },
-            { "id": "scap-pushups", "target": "2 × 10", "sets": 2 }
+            { "id": "squat-knee-rotation-hold", "target": "2 × 30s each side", "sets": 2 },
+            { "id": "shoulder-overhead-stretch", "target": "2 × 30s", "sets": 2 },
+            { "id": "banded-lateral-walk", "target": "2 × 12 steps each way", "sets": 2 }
           ]
         },
         {
           "key": "main-focus:weights",
-          "label": "Strength B",
+          "label": "Strength A",
           "minutes": 45,
           "exercises": [
-            { "id": "deadlift", "target": "3 × 5 @ 95kg", "sets": 3, "loadKg": 95 },
-            { "id": "overhead-press", "target": "3 × 5 @ 37.5kg", "sets": 3, "loadKg": 37.5 },
-            { "id": "cable-row", "target": "3 × 8 @ 56kg", "sets": 3, "loadKg": 56 },
-            { "id": "triceps-dip", "target": "3 × 7 +12.5kg", "sets": 3, "loadKg": 12.5 },
-            { "id": "farmers-walk", "target": "3 × 40m · RPE 8", "sets": 3 }
+            { "id": "squat", "target": "3 × 5 @ 65kg", "sets": 3, "loadKg": 65 },
+            { "id": "incline-bench", "target": "3 × 5 @ 60kg", "sets": 3, "loadKg": 60 },
+            { "id": "pull-up", "target": "4 × 7", "sets": 4 },
+            { "id": "toes-to-bar", "target": "3 × 12", "sets": 3 }
           ]
         },
         {
@@ -4861,8 +4859,8 @@
       ]
     },
     "2026-12-07": {
-      "dayType": "strength-a",
-      "theme": "Strength A",
+      "dayType": "strength-b",
+      "theme": "Strength B",
       "minutes": 90,
       "coordDomain": "vision",
       "skillLine": "hang-project",
@@ -4872,9 +4870,9 @@
           "label": "Open",
           "minutes": 10,
           "exercises": [
-            { "id": "active-hang", "target": "3 × 30s", "sets": 3 },
-            { "id": "spinal-waves-standing", "target": "2 × 8", "sets": 2 },
-            { "id": "squat-knee-pump", "target": "2 × 6 each side", "sets": 2 },
+            { "id": "active-hang", "target": "2 × 20s", "sets": 2 },
+            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
+            { "id": "yoga-garland-pose", "target": "2 × 45s", "sets": 2 },
             { "id": "vertical-shake", "target": "2 min", "sets": 1 }
           ]
         },
@@ -4893,23 +4891,24 @@
           "label": "Mobility & Flexibility",
           "minutes": 10,
           "exercises": [
-            { "id": "bear-crawl", "target": "2 × 15m forward and back", "sets": 2 },
+            { "id": "inchworm", "target": "2 × 5", "sets": 2 },
             { "id": "hip-cars", "target": "5 reps each side", "sets": 1 },
-            { "id": "ankle-cars", "target": "8 reps each side", "sets": 1 },
-            { "id": "ido-squat-routine-2", "target": "2 slow rounds", "sets": 1 },
-            { "id": "scapula-mobilization-routine", "target": "8 reps", "sets": 1 },
-            { "id": "glute-bridge-bw", "target": "12 reps", "sets": 1 }
+            { "id": "shoulder-cars", "target": "5 reps each side", "sets": 1 },
+            { "id": "bodyweight-good-morning-stretch", "target": "2 × 8", "sets": 2 },
+            { "id": "shoulder-overhead-stretch", "target": "2 × 30s", "sets": 2 },
+            { "id": "glute-bridge-bw", "target": "2 × 12", "sets": 2 }
           ]
         },
         {
           "key": "main-focus:weights",
-          "label": "Strength A",
+          "label": "Strength B",
           "minutes": 45,
           "exercises": [
-            { "id": "squat", "target": "3 × 5 @ 67.5kg", "sets": 3, "loadKg": 67.5 },
-            { "id": "incline-bench", "target": "3 × 5 @ 62.5kg", "sets": 3, "loadKg": 62.5 },
-            { "id": "pull-up", "target": "3 × 8", "sets": 3 },
-            { "id": "toes-to-bar", "target": "3 × 12", "sets": 3 }
+            { "id": "deadlift", "target": "3 × 5 @ 97.5kg", "sets": 3, "loadKg": 97.5 },
+            { "id": "overhead-press", "target": "3 × 5 @ 37.5kg", "sets": 3, "loadKg": 37.5 },
+            { "id": "cable-row", "target": "3 × 8 @ 57.5kg", "sets": 3, "loadKg": 57.5 },
+            { "id": "triceps-dip", "target": "3 × 6 +15kg", "sets": 3, "loadKg": 15 },
+            { "id": "farmers-walk", "target": "3 × 40m · RPE 8", "sets": 3 }
           ]
         },
         {
@@ -5041,8 +5040,8 @@
       ]
     },
     "2026-12-10": {
-      "dayType": "strength-b",
-      "theme": "Strength B",
+      "dayType": "strength-a",
+      "theme": "Strength A",
       "minutes": 90,
       "coordDomain": "stick",
       "skillLine": "hang-project",
@@ -5052,9 +5051,9 @@
           "label": "Open",
           "minutes": 10,
           "exercises": [
-            { "id": "active-hang", "target": "2 × 20s", "sets": 2 },
-            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
-            { "id": "yoga-garland-pose", "target": "2 × 45s", "sets": 2 },
+            { "id": "active-hang", "target": "3 × 30s", "sets": 3 },
+            { "id": "spinal-waves-standing", "target": "2 × 8", "sets": 2 },
+            { "id": "squat-knee-pump", "target": "2 × 6 each side", "sets": 2 },
             { "id": "vertical-shake", "target": "2 min", "sets": 1 }
           ]
         },
@@ -5073,24 +5072,23 @@
           "label": "Mobility & Flexibility",
           "minutes": 10,
           "exercises": [
-            { "id": "inchworm", "target": "2 × 5", "sets": 2 },
+            { "id": "bear-crawl", "target": "2 × 15m forward and back", "sets": 2 },
             { "id": "hip-cars", "target": "5 reps each side", "sets": 1 },
-            { "id": "shoulder-cars", "target": "5 reps each side", "sets": 1 },
-            { "id": "bodyweight-good-morning-stretch", "target": "2 × 8", "sets": 2 },
-            { "id": "shoulder-overhead-stretch", "target": "2 × 30s", "sets": 2 },
-            { "id": "glute-bridge-bw", "target": "2 × 12", "sets": 2 }
+            { "id": "ankle-cars", "target": "8 reps each side", "sets": 1 },
+            { "id": "ido-squat-routine-2", "target": "2 slow rounds", "sets": 1 },
+            { "id": "scapula-mobilization-routine", "target": "8 reps", "sets": 1 },
+            { "id": "glute-bridge-bw", "target": "12 reps", "sets": 1 }
           ]
         },
         {
           "key": "main-focus:weights",
-          "label": "Strength B",
+          "label": "Strength A",
           "minutes": 45,
           "exercises": [
-            { "id": "deadlift", "target": "3 × 5 @ 97.5kg", "sets": 3, "loadKg": 97.5 },
-            { "id": "overhead-press", "target": "3 × 5 @ 37.5kg", "sets": 3, "loadKg": 37.5 },
-            { "id": "cable-row", "target": "3 × 8 @ 57.5kg", "sets": 3, "loadKg": 57.5 },
-            { "id": "triceps-dip", "target": "3 × 6 +15kg", "sets": 3, "loadKg": 15 },
-            { "id": "farmers-walk", "target": "3 × 40m · RPE 8", "sets": 3 }
+            { "id": "squat", "target": "3 × 5 @ 67.5kg", "sets": 3, "loadKg": 67.5 },
+            { "id": "incline-bench", "target": "3 × 5 @ 62.5kg", "sets": 3, "loadKg": 62.5 },
+            { "id": "pull-up", "target": "3 × 8", "sets": 3 },
+            { "id": "toes-to-bar", "target": "3 × 12", "sets": 3 }
           ]
         },
         {
@@ -5302,8 +5300,8 @@
       ]
     },
     "2026-12-14": {
-      "dayType": "strength-a",
-      "theme": "Strength A",
+      "dayType": "strength-b",
+      "theme": "Strength B",
       "minutes": 90,
       "coordDomain": "ball-reaction",
       "skillLine": "hang-project",
@@ -5313,9 +5311,9 @@
           "label": "Open",
           "minutes": 10,
           "exercises": [
-            { "id": "active-hang", "target": "3 × 30s", "sets": 3 },
-            { "id": "spinal-waves-standing", "target": "2 × 8", "sets": 2 },
-            { "id": "squat-knee-pump", "target": "2 × 6 each side", "sets": 2 },
+            { "id": "active-hang", "target": "2 × 20s", "sets": 2 },
+            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
+            { "id": "yoga-garland-pose", "target": "2 × 45s", "sets": 2 },
             { "id": "vertical-shake", "target": "2 min", "sets": 1 }
           ]
         },
@@ -5334,23 +5332,24 @@
           "label": "Mobility & Flexibility",
           "minutes": 10,
           "exercises": [
-            { "id": "inchworm", "target": "2 × 5", "sets": 2 },
-            { "id": "ankle-cars", "target": "8 reps each side", "sets": 1 },
-            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
-            { "id": "knee-over-toe-stretch", "target": "2 × 30s each side", "sets": 2 },
-            { "id": "chest-doorway-stretch", "target": "2 × 30s", "sets": 2 },
-            { "id": "dead-bug", "target": "2 × 8 each side", "sets": 2 }
+            { "id": "bear-crawl", "target": "2 × 15m forward and back", "sets": 2 },
+            { "id": "shoulder-cars", "target": "5 reps each side", "sets": 1 },
+            { "id": "wrist-cars", "target": "8 reps", "sets": 1 },
+            { "id": "hamstring-pike", "target": "2 × 30s", "sets": 2 },
+            { "id": "scapula-mobilization-routine", "target": "2 × 8", "sets": 2 },
+            { "id": "bird-dog", "target": "2 × 8 each side", "sets": 2 }
           ]
         },
         {
           "key": "main-focus:weights",
-          "label": "Strength A",
+          "label": "Strength B",
           "minutes": 45,
           "exercises": [
-            { "id": "squat", "target": "3 × 5 @ 67.5kg", "sets": 3, "loadKg": 67.5 },
-            { "id": "incline-bench", "target": "3 × 5 @ 62.5kg", "sets": 3, "loadKg": 62.5 },
-            { "id": "pull-up", "target": "3 × 8", "sets": 3 },
-            { "id": "toes-to-bar", "target": "3 × 12", "sets": 3 }
+            { "id": "deadlift", "target": "3 × 5 @ 100kg", "sets": 3, "loadKg": 100 },
+            { "id": "overhead-press", "target": "3 × 5 @ 38.5kg", "sets": 3, "loadKg": 38.5 },
+            { "id": "cable-row", "target": "3 × 8 @ 58kg", "sets": 3, "loadKg": 58 },
+            { "id": "triceps-dip", "target": "3 × 6 +15kg", "sets": 3, "loadKg": 15 },
+            { "id": "farmers-walk", "target": "3 × 40m · RPE 8", "sets": 3 }
           ]
         },
         {
@@ -5482,8 +5481,8 @@
       ]
     },
     "2026-12-17": {
-      "dayType": "strength-b",
-      "theme": "Strength B",
+      "dayType": "strength-a",
+      "theme": "Strength A",
       "minutes": 90,
       "coordDomain": "objects",
       "skillLine": "hang-project",
@@ -5493,9 +5492,9 @@
           "label": "Open",
           "minutes": 10,
           "exercises": [
-            { "id": "active-hang", "target": "2 × 20s", "sets": 2 },
-            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
-            { "id": "yoga-garland-pose", "target": "2 × 45s", "sets": 2 },
+            { "id": "active-hang", "target": "3 × 30s", "sets": 3 },
+            { "id": "spinal-waves-standing", "target": "2 × 8", "sets": 2 },
+            { "id": "squat-knee-pump", "target": "2 × 6 each side", "sets": 2 },
             { "id": "vertical-shake", "target": "2 min", "sets": 1 }
           ]
         },
@@ -5514,24 +5513,23 @@
           "label": "Mobility & Flexibility",
           "minutes": 10,
           "exercises": [
-            { "id": "bear-crawl", "target": "2 × 15m forward and back", "sets": 2 },
-            { "id": "shoulder-cars", "target": "5 reps each side", "sets": 1 },
-            { "id": "wrist-cars", "target": "8 reps", "sets": 1 },
-            { "id": "hamstring-pike", "target": "2 × 30s", "sets": 2 },
-            { "id": "scapula-mobilization-routine", "target": "2 × 8", "sets": 2 },
-            { "id": "bird-dog", "target": "2 × 8 each side", "sets": 2 }
+            { "id": "inchworm", "target": "2 × 5", "sets": 2 },
+            { "id": "ankle-cars", "target": "8 reps each side", "sets": 1 },
+            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
+            { "id": "knee-over-toe-stretch", "target": "2 × 30s each side", "sets": 2 },
+            { "id": "chest-doorway-stretch", "target": "2 × 30s", "sets": 2 },
+            { "id": "dead-bug", "target": "2 × 8 each side", "sets": 2 }
           ]
         },
         {
           "key": "main-focus:weights",
-          "label": "Strength B",
+          "label": "Strength A",
           "minutes": 45,
           "exercises": [
-            { "id": "deadlift", "target": "3 × 5 @ 100kg", "sets": 3, "loadKg": 100 },
-            { "id": "overhead-press", "target": "3 × 5 @ 38.5kg", "sets": 3, "loadKg": 38.5 },
-            { "id": "cable-row", "target": "3 × 8 @ 58kg", "sets": 3, "loadKg": 58 },
-            { "id": "triceps-dip", "target": "3 × 6 +15kg", "sets": 3, "loadKg": 15 },
-            { "id": "farmers-walk", "target": "3 × 40m · RPE 8", "sets": 3 }
+            { "id": "squat", "target": "3 × 5 @ 67.5kg", "sets": 3, "loadKg": 67.5 },
+            { "id": "incline-bench", "target": "3 × 5 @ 62.5kg", "sets": 3, "loadKg": 62.5 },
+            { "id": "pull-up", "target": "3 × 8", "sets": 3 },
+            { "id": "toes-to-bar", "target": "3 × 12", "sets": 3 }
           ]
         },
         {
@@ -5742,8 +5740,8 @@
       ]
     },
     "2026-12-21": {
-      "dayType": "strength-a",
-      "theme": "Strength A",
+      "dayType": "strength-b",
+      "theme": "Strength B — final",
       "minutes": 90,
       "coordDomain": "balance",
       "skillLine": "hang-project",
@@ -5753,9 +5751,9 @@
           "label": "Open",
           "minutes": 10,
           "exercises": [
-            { "id": "active-hang", "target": "3 × 30s", "sets": 3 },
-            { "id": "spinal-waves-standing", "target": "2 × 8", "sets": 2 },
-            { "id": "squat-knee-pump", "target": "2 × 6 each side", "sets": 2 },
+            { "id": "active-hang", "target": "2 × 20s", "sets": 2 },
+            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
+            { "id": "yoga-garland-pose", "target": "2 × 45s", "sets": 2 },
             { "id": "vertical-shake", "target": "2 min", "sets": 1 }
           ]
         },
@@ -5774,33 +5772,32 @@
           "label": "Mobility & Flexibility",
           "minutes": 10,
           "exercises": [
-            { "id": "get-up-squat-stand", "target": "2 × 5", "sets": 2 },
-            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
-            { "id": "shoulder-cars", "target": "5 reps each side", "sets": 1 },
-            { "id": "ankle-dorsiflexion", "target": "2 × 30s", "sets": 2 },
+            { "id": "crab-walk", "target": "2 × 15m", "sets": 2 },
+            { "id": "wrist-cars", "target": "8 reps", "sets": 1 },
+            { "id": "hip-cars", "target": "5 reps each side", "sets": 1 },
+            { "id": "single-leg-hamstring-stretch", "target": "2 × 30s each side", "sets": 2 },
             { "id": "yoga-thread-needle", "target": "2 × 30s", "sets": 2 },
-            { "id": "scap-pushups", "target": "2 × 10", "sets": 2 }
+            { "id": "dead-bug", "target": "2 × 8 each side", "sets": 2 }
           ]
         },
         {
           "key": "main-focus:weights",
-          "label": "Strength A",
+          "label": "Strength B",
           "minutes": 45,
           "exercises": [
-            { "id": "squat", "target": "3 × 5 @ 67.5kg", "sets": 3, "loadKg": 67.5 },
-            { "id": "incline-bench", "target": "3 × 5 @ 62.5kg", "sets": 3, "loadKg": 62.5 },
-            { "id": "pull-up", "target": "3 × 8", "sets": 3 },
-            { "id": "toes-to-bar", "target": "2 × 8", "sets": 2 }
+            { "id": "deadlift", "target": "3 × 5 @ 100kg", "sets": 3, "loadKg": 100 },
+            { "id": "overhead-press", "target": "3 × 5 @ 38.5kg", "sets": 3, "loadKg": 38.5 },
+            { "id": "cable-row", "target": "2 × 8 @ 56kg", "sets": 2, "loadKg": 56 },
+            { "id": "triceps-dip", "target": "3 × 6 +15kg", "sets": 3, "loadKg": 15 },
+            { "id": "farmers-walk", "target": "2 × 40m · RPE 8", "sets": 2 }
           ]
         },
         {
           "key": "accessory",
-          "label": "Accessory & Skill — Hang project",
+          "label": "Tests — grip & hang",
           "minutes": 15,
           "exercises": [
-            { "id": "dead-hang", "target": "5 × 45s", "sets": 5 },
-            { "id": "one-arm-passive-hang", "target": "2 × 30s each side", "sets": 2 },
-            { "id": "meat-hook-hang", "target": "2 × 30s each side", "sets": 2 }
+            { "id": "dead-hang", "target": "Test — record s", "sets": 1 }
           ]
         }
       ]
@@ -5929,8 +5926,8 @@
       ]
     },
     "2026-12-24": {
-      "dayType": "strength-b",
-      "theme": "Strength B — final",
+      "dayType": "strength-a",
+      "theme": "Strength A — final",
       "minutes": 90,
       "coordDomain": "movement",
       "skillLine": "hang-project",
@@ -5940,9 +5937,9 @@
           "label": "Open",
           "minutes": 10,
           "exercises": [
-            { "id": "active-hang", "target": "2 × 20s", "sets": 2 },
-            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
-            { "id": "yoga-garland-pose", "target": "2 × 45s", "sets": 2 },
+            { "id": "active-hang", "target": "3 × 30s", "sets": 3 },
+            { "id": "spinal-waves-standing", "target": "2 × 8", "sets": 2 },
+            { "id": "squat-knee-pump", "target": "2 × 6 each side", "sets": 2 },
             { "id": "vertical-shake", "target": "2 min", "sets": 1 }
           ]
         },
@@ -5962,31 +5959,32 @@
           "minutes": 10,
           "exercises": [
             { "id": "worlds-greatest-stretch", "target": "5 reps each side", "sets": 1 },
-            { "id": "wrist-cars", "target": "8 reps", "sets": 1 },
-            { "id": "hip-cars", "target": "5 reps each side", "sets": 1 },
-            { "id": "single-leg-hamstring-stretch", "target": "2 × 30s each side", "sets": 2 },
+            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
+            { "id": "shoulder-cars", "target": "5 reps each side", "sets": 1 },
+            { "id": "ankle-dorsiflexion", "target": "2 × 30s", "sets": 2 },
             { "id": "yoga-thread-needle", "target": "2 × 30s", "sets": 2 },
-            { "id": "dead-bug", "target": "2 × 8 each side", "sets": 2 }
+            { "id": "scap-pushups", "target": "2 × 10", "sets": 2 }
           ]
         },
         {
           "key": "main-focus:weights",
-          "label": "Strength B",
+          "label": "Strength A",
           "minutes": 45,
           "exercises": [
-            { "id": "deadlift", "target": "3 × 5 @ 100kg", "sets": 3, "loadKg": 100 },
-            { "id": "overhead-press", "target": "3 × 5 @ 38.5kg", "sets": 3, "loadKg": 38.5 },
-            { "id": "cable-row", "target": "2 × 8 @ 56kg", "sets": 2, "loadKg": 56 },
-            { "id": "triceps-dip", "target": "3 × 6 +15kg", "sets": 3, "loadKg": 15 },
-            { "id": "farmers-walk", "target": "2 × 40m · RPE 8", "sets": 2 }
+            { "id": "squat", "target": "3 × 5 @ 67.5kg", "sets": 3, "loadKg": 67.5 },
+            { "id": "incline-bench", "target": "3 × 5 @ 62.5kg", "sets": 3, "loadKg": 62.5 },
+            { "id": "pull-up", "target": "3 × 8", "sets": 3 },
+            { "id": "toes-to-bar", "target": "2 × 8", "sets": 2 }
           ]
         },
         {
           "key": "accessory",
-          "label": "Tests — grip & hang",
+          "label": "Accessory & Skill — Hang project",
           "minutes": 15,
           "exercises": [
-            { "id": "dead-hang", "target": "Test — record s", "sets": 1 }
+            { "id": "dead-hang", "target": "5 × 45s", "sets": 5 },
+            { "id": "one-arm-passive-hang", "target": "3 × 30s each side", "sets": 3 },
+            { "id": "switch-grip-hang-beginner", "target": "3 × 30s", "sets": 3 }
           ]
         }
       ]
@@ -6164,7 +6162,7 @@
     },
     "2026-12-28": {
       "dayType": "monday",
-      "theme": "Strength A",
+      "theme": "Strength B",
       "minutes": 90,
       "coordDomain": "stick",
       "skillLine": "hang-project",
@@ -6174,9 +6172,9 @@
           "label": "Open",
           "minutes": 10,
           "exercises": [
-            { "id": "active-hang", "target": "3 × 30s", "sets": 3 },
-            { "id": "spinal-waves-standing", "target": "2 × 8", "sets": 2 },
-            { "id": "squat-knee-pump", "target": "2 × 6 each side", "sets": 2 },
+            { "id": "active-hang", "target": "2 × 20s", "sets": 2 },
+            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
+            { "id": "yoga-garland-pose", "target": "2 × 45s", "sets": 2 },
             { "id": "vertical-shake", "target": "2 min", "sets": 1 }
           ]
         },
@@ -6196,22 +6194,23 @@
           "minutes": 10,
           "exercises": [
             { "id": "worlds-greatest-stretch", "target": "5 reps each side", "sets": 1 },
-            { "id": "shoulder-cars", "target": "5 reps each side", "sets": 1 },
             { "id": "hip-cars", "target": "5 reps each side", "sets": 1 },
-            { "id": "squat-knee-rotation-hold", "target": "2 × 30s each side", "sets": 2 },
-            { "id": "shoulder-overhead-stretch", "target": "2 × 30s", "sets": 2 },
-            { "id": "banded-lateral-walk", "target": "2 × 12 steps each way", "sets": 2 }
+            { "id": "shoulder-cars", "target": "5 reps each side", "sets": 1 },
+            { "id": "hip-90-90-stretch", "target": "2 × 30s each side", "sets": 2 },
+            { "id": "bear-hug-stretch", "target": "2 × 30s", "sets": 2 },
+            { "id": "scap-pushups", "target": "2 × 10", "sets": 2 }
           ]
         },
         {
           "key": "main-focus:weights",
-          "label": "Strength A",
+          "label": "Strength B",
           "minutes": 45,
           "exercises": [
-            { "id": "squat", "target": "3 × 5 @ 67.5kg", "sets": 3, "loadKg": 67.5 },
-            { "id": "incline-bench", "target": "3 × 5 @ 62.5kg", "sets": 3, "loadKg": 62.5 },
-            { "id": "pull-up", "target": "3 × 8", "sets": 3 },
-            { "id": "toes-to-bar", "target": "3 × 12", "sets": 3 }
+            { "id": "deadlift", "target": "3 × 5 @ 100kg", "sets": 3, "loadKg": 100 },
+            { "id": "overhead-press", "target": "3 × 5 @ 38.5kg", "sets": 3, "loadKg": 38.5 },
+            { "id": "cable-row", "target": "3 × 8 @ 58kg", "sets": 3, "loadKg": 58 },
+            { "id": "triceps-dip", "target": "3 × 6 +15kg", "sets": 3, "loadKg": 15 },
+            { "id": "farmers-walk", "target": "3 × 40m · RPE 8", "sets": 3 }
           ]
         },
         {
@@ -6355,7 +6354,7 @@
     },
     "2026-12-31": {
       "dayType": "thursday",
-      "theme": "Strength B",
+      "theme": "Strength A",
       "minutes": 90,
       "coordDomain": "vision",
       "skillLine": "hang-project",
@@ -6365,9 +6364,9 @@
           "label": "Open",
           "minutes": 10,
           "exercises": [
-            { "id": "active-hang", "target": "2 × 20s", "sets": 2 },
-            { "id": "spine-cars", "target": "3 reps", "sets": 1 },
-            { "id": "yoga-garland-pose", "target": "2 × 45s", "sets": 2 },
+            { "id": "active-hang", "target": "3 × 30s", "sets": 3 },
+            { "id": "spinal-waves-standing", "target": "2 × 8", "sets": 2 },
+            { "id": "squat-knee-pump", "target": "2 × 6 each side", "sets": 2 },
             { "id": "vertical-shake", "target": "2 min", "sets": 1 }
           ]
         },
@@ -6387,23 +6386,22 @@
           "minutes": 10,
           "exercises": [
             { "id": "worlds-greatest-stretch", "target": "5 reps each side", "sets": 1 },
-            { "id": "hip-cars", "target": "5 reps each side", "sets": 1 },
             { "id": "shoulder-cars", "target": "5 reps each side", "sets": 1 },
-            { "id": "hip-90-90-stretch", "target": "2 × 30s each side", "sets": 2 },
-            { "id": "bear-hug-stretch", "target": "2 × 30s", "sets": 2 },
-            { "id": "scap-pushups", "target": "2 × 10", "sets": 2 }
+            { "id": "hip-cars", "target": "5 reps each side", "sets": 1 },
+            { "id": "squat-knee-rotation-hold", "target": "2 × 30s each side", "sets": 2 },
+            { "id": "shoulder-overhead-stretch", "target": "2 × 30s", "sets": 2 },
+            { "id": "banded-lateral-walk", "target": "2 × 12 steps each way", "sets": 2 }
           ]
         },
         {
           "key": "main-focus:weights",
-          "label": "Strength B",
+          "label": "Strength A",
           "minutes": 45,
           "exercises": [
-            { "id": "deadlift", "target": "3 × 5 @ 100kg", "sets": 3, "loadKg": 100 },
-            { "id": "overhead-press", "target": "3 × 5 @ 38.5kg", "sets": 3, "loadKg": 38.5 },
-            { "id": "cable-row", "target": "3 × 8 @ 58kg", "sets": 3, "loadKg": 58 },
-            { "id": "triceps-dip", "target": "3 × 6 +15kg", "sets": 3, "loadKg": 15 },
-            { "id": "farmers-walk", "target": "3 × 40m · RPE 8", "sets": 3 }
+            { "id": "squat", "target": "3 × 5 @ 67.5kg", "sets": 3, "loadKg": 67.5 },
+            { "id": "incline-bench", "target": "3 × 5 @ 62.5kg", "sets": 3, "loadKg": 62.5 },
+            { "id": "pull-up", "target": "3 × 8", "sets": 3 },
+            { "id": "toes-to-bar", "target": "3 × 12", "sets": 3 }
           ]
         },
         {
