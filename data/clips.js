@@ -33,9 +33,9 @@ const CLIPS = {
   "cb-ball-drop-low": { name: "Tennis-ball drop and low catch", stages: ["coord.C2"], from: "Berlin Movement Lab ball drills", ex: "drop-catch-reaction" },
   "cb-ball-scoop-move": { name: "Ball reaction on the move", stages: ["coord.C2"], from: "Berlin Movement Lab ball drills", ex: "ball-reaction-move" },
   "cb-ball-low-stance": { name: "Low-stance ball reaction", stages: ["coord.C2"], from: "Berlin Movement Lab ball drills", ex: "ball-reaction-low" },
-  "cb-ball-footwork": { name: "Ball footwork", stages: ["coord.C4"], from: "Berlin Movement Lab ball drills", ex: "ball-footwork" },
+  "cb-ball-footwork": { name: "Ball footwork", stages: ["coord.C2"], from: "Berlin Movement Lab ball drills", ex: "ball-footwork" },
   "tennis-lateral-lunge": { name: "Tennis warm-up lateral lunge", stages: ["flex.A5"], from: "Alcaraz & Medvedev warm-up", ex: "cossack-squat" },
-  "tennis-partner-reaction": { name: "Partner reaction shuffle", stages: ["coord.C4"], from: "Alcaraz & Medvedev warm-up", ex: "partner-reaction-shuffle" },
+  "tennis-partner-reaction": { name: "Partner reaction shuffle", stages: ["coord.C2"], from: "Alcaraz & Medvedev warm-up", ex: "partner-reaction-shuffle" },
   "leg-practice-flow-a": { name: "Leg practice flow: deep squats and lunges", stages: ["floor.A2"], from: "Leg practice", ex: "leg-practice-flow" },
   "leg-practice-flow-b": { name: "Leg practice flow: level changes", stages: ["floor.A2"], from: "Leg practice" },
   "row-single-arm": { name: "Single-arm row", stages: [], from: "Rows beyond Australian rows", ex: "row-single-arm" },
@@ -119,7 +119,7 @@ const CLIPS = {
   "ath-sumo-pulses": { name: "Sumo pulses", stages: [], from: "How are you so athletic?", ex: "sumo-pulses" },
   "ath-bulgarian-hops": { name: "Bulgarian hops", stages: ["bodyweight.L1"], from: "How are you so athletic?", ex: "bulgarian-hops" },
   "ath-step-up-jumps": { name: "Alternating step-up jumps", stages: [], from: "How are you so athletic?", ex: "step-up-jumps" },
-  "cb-ball-footwork-close": { name: "Ball footwork close-up", stages: ["coord.C4"], from: "Berlin Movement Lab ball drills", ex: "ball-footwork" },
+  "cb-ball-footwork-close": { name: "Ball footwork close-up", stages: ["coord.C2"], from: "Berlin Movement Lab ball drills", ex: "ball-footwork" },
   "acro-frog-pike": { name: "Frog pike", stages: ["handbalance.D1"], from: "Acrobatics conditioning, 7 patterns", ex: "frog-pike" },
   "acro-rebound-plank": { name: "Rebound plank", stages: ["handbalance.A4"], from: "Acrobatics conditioning, 7 patterns", ex: "slingshot-rebound-plank" },
   "acro-pass-through-pulse": { name: "Pass-through pulse", stages: ["floor.A2"], from: "Acrobatics conditioning, 7 patterns", ex: "pass-through-pulse" },
@@ -135,3 +135,25 @@ function clipForExercise(exId) {
   for (const id in CLIPS) if (CLIPS[id].ex === exId) return id;
   return null;
 }
+
+// ─────────────────────────────────────────────────────────────
+// Exercise ↔ skill stage. Each library exercise gets `stages`: the stages of
+// its clips plus EXERCISE_STAGES (for exercises with no clip, or a stage the
+// clip doesn't show). Plans name exercises by id ({ ex: "<id>" }) and the app
+// fills in name, clip, lesson link and stages from here.
+const EXERCISE_STAGES = {
+  "tennis-ball-floor": ["coord.C2"],
+  "tennis-ball-dribble": ["coord.C3"],
+  "tennis-ball-punch": ["coord.C5"],
+  "ball-eye-patched": ["coord.C4"],
+  "drop-catch-reaction": ["coord.C2"],
+};
+(function () {
+  if (typeof LIBRARY === 'undefined') return;
+  const by = {};
+  for (const id in CLIPS) { const c = CLIPS[id]; if (c.ex) (by[c.ex] = by[c.ex] || []).push(...(c.stages || [])); }
+  for (const ex in EXERCISE_STAGES) (by[ex] = by[ex] || []).push(...EXERCISE_STAGES[ex]);
+  LIBRARY.forEach(e => { if (by[e.id]) e.stages = [...new Set(by[e.id])]; });
+})();
+function exerciseById(id) { return (typeof LIBRARY !== 'undefined' && LIBRARY.find(e => e.id === id)) || null; }
+function exercisesForStage(ref) { return (typeof LIBRARY !== 'undefined' ? LIBRARY : []).filter(e => (e.stages || []).includes(ref)); }

@@ -4,8 +4,11 @@
 //
 // Source of truth: Supabase table plan_days, one row per date:
 //   data    { date, title, sessions:[{ slot, title, note?, blocks:[
-//             { id, label, dose, min?, detail?, items:[{name, link}],
-//               skills:["<tree>.<stage>"] } ] }] }      ← Claude writes this
+//             { id, label, dose, min?, detail?, items:[{ex} | {name, link, clip?}],
+//               skills?:["<tree>.<stage>"] } ] }] }     ← Claude writes this
+// An item names a library exercise by id ({ ex: "ball-reaction-low" }); the
+// app fills in its name, loop clip, lesson link and stages. A block with no
+// `skills` gets the stages of its exercises.
 //   ticks   { <blockId>: true }                         ← the app writes this
 //   history [{ at, note }]                              ← Claude appends a line per change
 // Claude only ever touches `data`/`history`, the app only `ticks`, so a plan
@@ -34,6 +37,20 @@ const Plan = {
   _label(date) {
     const d = new Date(date + 'T12:00:00');
     return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  },
+
+  // ── exercises ──
+  // { ex } → { ex, name, clip, link, stages }. Explicit name/clip/link win.
+  _item(it) {
+    if (!it || !it.ex || typeof exerciseById !== 'function') return it || {};
+    const lib = exerciseById(it.ex) || {};
+    const link = it.link || (lib.link && !/results\?search_query/.test(lib.link) ? lib.link : null);
+    return { ...it, name: it.name || lib.name || it.ex, clip: it.clip || clipForExercise(it.ex), link, stages: lib.stages || [] };
+  },
+  _items(b) { return (b.items || []).map(it => this._item(it)); },
+  _skills(b) {
+    if (b.skills && b.skills.length) return b.skills;
+    return [...new Set(this._items(b).flatMap(it => it.stages || []))];
   },
 
   // ── tree lookups ──
@@ -229,10 +246,11 @@ const Plan = {
   _block(date, b, ticked) {
     const e = this._esc;
     const act = i => `event.stopPropagation();Plan.play('${date}','${e(b.id)}',${i})`;
-    const tiles = (b.items || []).map((it, i) => this._tile(it, act(i))).join('');
-    const items = (b.items || []).map((it, i) => (it.clip || this._ytThumb(it.link)) ? '' :
+    const its = this._items(b);
+    const tiles = its.map((it, i) => this._tile(it, act(i))).join('');
+    const items = its.map((it, i) => (it.clip || this._ytThumb(it.link)) ? '' :
       `<button class="pl-item" onclick="${act(i)}">▶ ${e(it.name)}</button>`).join('');
-    const skills = (b.skills || []).map(ref => {
+    const skills = this._skills(b).map(ref => {
       const st = this.stage(ref); if (!st) return '';
       return `<button class="pl-skill st-${this.statusOf(ref).replace(' ', '-')}" onclick="event.stopPropagation();Plan.openStage('${ref}')">${e(st.tree.name)} · ${e(st.stage.id)} ${e(st.stage.name)}</button>`;
     }).join('');
@@ -251,7 +269,7 @@ const Plan = {
   play(date, blockId, i) {
     const day = this.days[date]; if (!day) return;
     const b = (day.data.sessions || []).flatMap(s => s.blocks || []).find(x => x.id === blockId);
-    const it = b && b.items && b.items[i]; if (!it) return;
+    const it = b && b.items && b.items[i] && this._item(b.items[i]); if (!it) return;
     if (it.clip) return this.openClip(it.clip, it.name, it.link);
     if (!it.link) return;
     if (/claude\.ai\/artifact/.test(it.link)) { window.open(it.link, '_blank', 'noopener'); return; }
@@ -274,9 +292,13 @@ const Plan = {
     if (typeof CLIPS !== 'undefined') Object.entries(CLIPS).forEach(([id, c]) => {
       if ((c.stages || []).includes(ref)) { out.push({ name: c.name, clip: id }); seen.add('c:' + id); }
     });
+    if (typeof exercisesForStage === 'function') exercisesForStage(ref).forEach(ex => {
+      const it = this._item({ ex: ex.id }), k = it.clip ? 'c:' + it.clip : 'l:' + it.link;
+      if (!seen.has(k) && !it.clip && this._ytThumb(it.link)) { seen.add(k); out.push(it); }
+    });
     Object.values(this.days).sort((a, b) => a.date < b.date ? 1 : -1).forEach(d => (d.data.sessions || []).forEach(s => (s.blocks || []).forEach(b => {
-      if (!(b.skills || []).includes(ref)) return;
-      (b.items || []).forEach(it => {
+      if (!this._skills(b).includes(ref)) return;
+      this._items(b).forEach(it => {
         const k = it.clip ? 'c:' + it.clip : 'l:' + it.link;
         if (!seen.has(k) && (it.clip || this._ytThumb(it.link))) { seen.add(k); out.push(it); }
       });
@@ -296,7 +318,7 @@ const Plan = {
   },
 
   _usedBy(ref) {
-    return Object.values(this.days).filter(d => (d.data.sessions || []).some(s => (s.blocks || []).some(b => (b.skills || []).includes(ref))))
+    return Object.values(this.days).filter(d => (d.data.sessions || []).some(s => (s.blocks || []).some(b => this._skills(b).includes(ref))))
       .map(d => d.date).sort();
   },
 

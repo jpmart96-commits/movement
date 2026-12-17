@@ -41,7 +41,7 @@ const day=(date,title)=>({date,title,sessions:[
     {id:'m1',label:'Crow',dose:'6 × max hold',items:[{name:'crow',link:'https://www.youtube.com/watch?v=abcdefghijk'}],skills:['handbalance.B2']},
     {id:'m2',label:'Juggling',dose:'15 min',items:[],skills:['coord.A2']},
     {id:'m3',label:'Compression',dose:'3 × 8',items:[{name:'Seated leg lifts',clip:'c2p-seated-leg-lifts'}],skills:['core.A1']}]},
-  {slot:'evening',title:'Evening',blocks:[{id:'e1',label:'Pull-ups',dose:'5 × 4',items:[],skills:['hanging.B4']}]}]});
+  {slot:'evening',title:'Evening',blocks:[{id:'e1',label:'Pull-ups',dose:'5 × 4',items:[],skills:['hanging.B4']},{id:'e2',label:'Ball reaction',dose:'3 × 10',items:[{ex:'ball-reaction-low'}]}]}]});
 
 (async()=>{
   const browser=await chromium.launch({executablePath:'/opt/pw-browsers/chromium'}).catch(()=>chromium.launch({executablePath:'/usr/bin/google-chrome'}));
@@ -56,7 +56,10 @@ const day=(date,title)=>({date,title,sessions:[
 
   ok(await A.page.isVisible('#screen-plan.active'), 'boot opens the Plan screen');
   ok(/Drills · pull/.test(await A.page.textContent('#plan-body')), "today's plan loads from plan_days");
-  ok((await A.page.$$('.pl-block')).length===4, 'one row per block');
+  ok((await A.page.$$('.pl-block')).length===5, 'one row per block');
+  { const t = await A.page.textContent('#plan-body');
+    ok(/Low-stance ball reaction/.test(t) && /Tennis-ball drop catch/.test(t), 'an { ex } item shows the library name and its stage chip');
+    ok(!!(await A.page.$('.pl-tile video[data-clip="cb-ball-low-stance"]')), 'an { ex } item plays its loop clip'); }
   ok(!(await A.page.isVisible('.nav-btn[data-screen="home"]')) && !(await A.page.isVisible('.nav-btn[data-screen="today"]')), 'Block and Today are out of the menu');
   ok(await A.page.isVisible('.pl-tile.yt img[src*="i.ytimg.com/vi/abcdefghijk"]'), 'a YouTube exercise shows its still');
   await A.page.waitForFunction(()=>{const v=document.querySelector('.pl-tile video[data-clip]');return v&&v.src.startsWith('blob:');},null,{timeout:5000}).catch(()=>{});
@@ -70,7 +73,7 @@ const day=(date,title)=>({date,title,sessions:[
   const row=sb.rows('plan_days').find(r=>r.date==='2026-12-17');
   ok(row.ticks.m1===true, 'tick reaches the server');
   ok(sb.patches && sb.patches.every(p=>Object.keys(p.body).join()==='ticks'), 'the app writes only ticks');
-  ok(/1\/4/.test(await A.page.textContent('.pl-count')), 'counter 1/4');
+  ok(/1\/5/.test(await A.page.textContent('.pl-count')), 'counter 1/5');
 
   // Claude rewrites the plan; tick kept
   sb.rows('plan_days').find(r=>r.date==='2026-12-17').data=day('2026-12-17','Drills · pull (edited)');
