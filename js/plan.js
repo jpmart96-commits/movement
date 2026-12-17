@@ -111,6 +111,53 @@ const Plan = {
     try { await this._flushPending(); } catch (e) { console.warn('Skill status not pushed yet', e); }
   },
 
+  // ── media ──
+  // Clips are private Storage objects: fetched with the user's token, kept
+  // in the Cache API so they play offline and don't re-download, then
+  // handed to <video>/<img> as blob URLs.
+  _blobs: {},
+  async media(id, ext) {
+    const key = id + '.' + ext;
+    if (this._blobs[key]) return this._blobs[key];
+    const p = (async () => {
+      const user = await Auth.getUser(); if (!user) return null;
+      const path = `/storage/v1/object/authenticated/clips/${user.id}/${key}`;
+      let res = null, cache = null;
+      try { cache = await caches.open('mv-clips-v1'); res = await cache.match(path); } catch {}
+      if (!res) {
+        const token = await Auth._ensureToken(); if (!token) return null;
+        const r = await fetch(SUPABASE_URL + path, { headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + token } });
+        if (!r.ok) return null;
+        if (cache) { try { await cache.put(path, r.clone()); } catch {} }
+        res = r;
+      }
+      return URL.createObjectURL(await res.blob());
+    })();
+    this._blobs[key] = p;
+    const url = await p; if (!url) delete this._blobs[key];
+    return url;
+  },
+  _ytThumb(link) {
+    const m = String(link || '').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
+    return m ? `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` : null;
+  },
+  // A tile: looping clip, or the YouTube still, or nothing.
+  _tile(it, onclick, cls = '') {
+    const e = this._esc;
+    if (it.clip) return `<button class="pl-tile ${cls}" onclick="${onclick}"><video muted loop playsinline autoplay preload="none" data-clip="${e(it.clip)}"></video><span>${e(it.name)}</span></button>`;
+    const th = this._ytThumb(it.link);
+    if (th) return `<button class="pl-tile yt ${cls}" onclick="${onclick}"><img loading="lazy" src="${th}" alt=""><i>▶</i><span>${e(it.name)}</span></button>`;
+    return '';
+  },
+  _hydrate(root) {
+    (root || document).querySelectorAll('video[data-clip]:not([src])').forEach(async v => {
+      const id = v.dataset.clip;
+      this.media(id, 'jpg').then(u => { if (u && !v.src) v.poster = u; });
+      const u = await this.media(id, 'mp4');
+      if (u) { v.src = u; v.play().catch(() => {}); }
+    });
+  },
+
   // ── screen ──
   async show(date) {
     this.date = date || this.date || this.today();
@@ -161,6 +208,7 @@ const Plan = {
     }
     h += `<button class="btn-ghost pl-trees-btn" onclick="Plan.openTrees()">Skill trees</button>`;
     el.innerHTML = h;
+    this._hydrate(el);
   },
 
   _strip(date) {
@@ -180,8 +228,10 @@ const Plan = {
 
   _block(date, b, ticked) {
     const e = this._esc;
-    const items = (b.items || []).map((it, i) =>
-      `<button class="pl-item" onclick="event.stopPropagation();Plan.play('${date}','${e(b.id)}',${i})">▶ ${e(it.name)}</button>`).join('');
+    const act = i => `event.stopPropagation();Plan.play('${date}','${e(b.id)}',${i})`;
+    const tiles = (b.items || []).map((it, i) => this._tile(it, act(i))).join('');
+    const items = (b.items || []).map((it, i) => (it.clip || this._ytThumb(it.link)) ? '' :
+      `<button class="pl-item" onclick="${act(i)}">▶ ${e(it.name)}</button>`).join('');
     const skills = (b.skills || []).map(ref => {
       const st = this.stage(ref); if (!st) return '';
       return `<button class="pl-skill st-${this.statusOf(ref).replace(' ', '-')}" onclick="event.stopPropagation();Plan.openStage('${ref}')">${e(st.tree.name)} · ${e(st.stage.id)} ${e(st.stage.name)}</button>`;
@@ -192,6 +242,7 @@ const Plan = {
         <div class="pl-label">${e(b.label)}${b.min ? `<span class="pl-min">${b.min} min</span>` : ''}</div>
         ${b.dose ? `<div class="pl-dose">${e(b.dose)}</div>` : ''}
         ${b.detail ? `<details class="pl-detail"><summary>How</summary><div>${e(b.detail)}</div></details>` : ''}
+        ${tiles ? `<div class="pl-tiles">${tiles}</div>` : ''}
         ${items ? `<div class="pl-items">${items}</div>` : ''}
         ${skills ? `<div class="pl-skills">${skills}</div>` : ''}
       </div></div>`;
@@ -200,17 +251,48 @@ const Plan = {
   play(date, blockId, i) {
     const day = this.days[date]; if (!day) return;
     const b = (day.data.sessions || []).flatMap(s => s.blocks || []).find(x => x.id === blockId);
-    const it = b && b.items && b.items[i]; if (!it || !it.link) return;
+    const it = b && b.items && b.items[i]; if (!it) return;
+    if (it.clip) return this.openClip(it.clip, it.name);
+    if (!it.link) return;
     if (/claude\.ai\/artifact/.test(it.link)) { window.open(it.link, '_blank', 'noopener'); return; }
     openIdeaWatch(it.link);
+  },
+
+  openClip(id, name) {
+    const e = this._esc, c = (typeof CLIPS !== 'undefined' && CLIPS[id]) || {};
+    const chips = (c.stages || []).map(ref => { const st = this.stage(ref); return st ? `<button class="pl-skill" onclick="Plan.openStage('${ref}')">${e(st.tree.name)} · ${e(st.stage.id)} ${e(st.stage.name)}</button>` : ''; }).join('');
+    this._sheet(`<div class="pl-sh-kicker">${e(c.from || 'Clip')}</div><div class="pl-sh-title">${e(name || c.name || id)}</div>
+      <video class="pl-big" muted loop playsinline autoplay controls data-clip="${e(id)}"></video>
+      ${chips ? `<div class="pl-skills">${chips}</div>` : ''}`);
+  },
+
+  // Everything that shows one stage: its clips, and the videos of plan
+  // blocks that train it (deduplicated, newest plan first).
+  _stageMedia(ref) {
+    const out = [], seen = new Set();
+    if (typeof CLIPS !== 'undefined') Object.entries(CLIPS).forEach(([id, c]) => {
+      if ((c.stages || []).includes(ref)) { out.push({ name: c.name, clip: id }); seen.add('c:' + id); }
+    });
+    Object.values(this.days).sort((a, b) => a.date < b.date ? 1 : -1).forEach(d => (d.data.sessions || []).forEach(s => (s.blocks || []).forEach(b => {
+      if (!(b.skills || []).includes(ref)) return;
+      (b.items || []).forEach(it => {
+        const k = it.clip ? 'c:' + it.clip : 'l:' + it.link;
+        if (!seen.has(k) && (it.clip || this._ytThumb(it.link))) { seen.add(k); out.push(it); }
+      });
+    })));
+    return out.slice(0, 6);
   },
 
   // ── stage and tree sheets ──
   _sheet(html) {
     document.getElementById('plan-sheet-body').innerHTML = html;
     document.getElementById('plan-sheet-backdrop').style.display = 'flex';
+    this._hydrate(document.getElementById('plan-sheet-body'));
   },
-  closeSheet() { document.getElementById('plan-sheet-backdrop').style.display = 'none'; },
+  closeSheet() {
+    document.getElementById('plan-sheet-backdrop').style.display = 'none';
+    document.getElementById('plan-sheet-body').innerHTML = '';
+  },
 
   _usedBy(ref) {
     return Object.values(this.days).filter(d => (d.data.sessions || []).some(s => (s.blocks || []).some(b => (b.skills || []).includes(ref))))
@@ -222,8 +304,11 @@ const Plan = {
     const e = this._esc, cur = this.statusOf(ref);
     const rows = st.branch.stages.map(s => {
       const r = st.tree.id + '.' + s.id;
-      return `<button class="pl-st-row${r === ref ? ' on' : ''} st-${this.statusOf(r).replace(' ', '-')}" onclick="Plan.openStage('${r}')">
-        <b>${e(s.id)}</b><span>${e(s.name)}</span><i>${e(this.statusOf(r))}</i></button>`;
+      const media = this._stageMedia(r).map(it => this._tile(it, it.clip ? `Plan.openClip('${e(it.clip)}')` : `openIdeaWatch('${e(it.link)}')`, 'sm')).join('');
+      return `<div class="pl-st-row${r === ref ? ' on' : ''} st-${this.statusOf(r).replace(' ', '-')}">
+        <button class="pl-st-head" onclick="Plan.openStage('${r}')"><b>${e(s.id)}</b><span>${e(s.name)}<small>${e(s.pass)}</small></span><i>${e(this.statusOf(r))}</i></button>
+        ${media ? `<div class="pl-tiles row">${media}</div>` : `<a class="pl-st-search" href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.name + ' tutorial')}" target="_blank" rel="noopener noreferrer">No clip yet · search ↗</a>`}
+      </div>`;
     }).join('');
     const used = this._usedBy(ref);
     this._sheet(`
@@ -238,7 +323,10 @@ const Plan = {
       <div class="pl-sh-status">${this.STATUSES.map(s => `<button class="${s === cur ? 'on' : ''}" onclick="Plan.setStatus('${ref}','${s}')">${s}</button>`).join('')}</div>
       <a class="btn-ghost pl-sh-yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(st.stage.name + ' tutorial')}" target="_blank" rel="noopener noreferrer">Search a tutorial ↗</a>
       ${used.length ? `<div class="pl-sh-h">In the plan</div><div class="pl-sh-used">${used.map(d => `<button onclick="Plan.closeSheet();Plan.show('${d}')">${e(this._label(d))}</button>`).join('')}</div>` : ''}
-      <div class="pl-sh-h">${e(st.branch.name)}</div>${rows}`);
+      <div class="pl-sh-h">${e(st.branch.name)} — every stage</div>${rows}`);
+    const el = document.getElementById('plan-sheet-body');
+    this._hydrate(el);
+    el.querySelector('.pl-st-row.on')?.scrollIntoView?.({ block: 'nearest' });
   },
 
   openTrees() {
@@ -248,7 +336,7 @@ const Plan = {
       const prac = refs.filter(r => this.statusOf(r) === 'practising');
       const passed = refs.filter(r => ['passed', 'maintaining'].includes(this.statusOf(r))).length;
       return `<div class="pl-tree"><div class="pl-tree-h"><b>${e(t.name)}</b><span>${passed}/${refs.length} passed</span></div>
-        ${t.branches.map(b => `<div class="pl-branch"><div class="pl-branch-h">${e(b.id)} · ${e(b.name)}</div><div class="pl-dots">${
+        ${t.branches.map(b => `<div class="pl-branch"><button class="pl-branch-h" onclick="Plan.openStage('${t.id}.${b.stages[0].id}')">${e(b.id)} · ${e(b.name)} ›</button><div class="pl-dots">${
           b.stages.map(s => { const r = t.id + '.' + s.id; return `<button class="pl-dot st-${this.statusOf(r).replace(' ', '-')}" title="${e(s.name)}" onclick="Plan.openStage('${r}')">${e(s.id)}</button>`; }).join('')
         }</div></div>`).join('')}
         ${prac.length ? `<div class="pl-prac">Practising: ${prac.map(r => e(this.stage(r).stage.name)).join(', ')}</div>` : ''}</div>`;

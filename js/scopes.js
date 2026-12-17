@@ -48,7 +48,7 @@ const Scopes = {
     return l.length ? l : [this.LIST[0]];   // never none: bad data falls back to Training
   },
   isOn(id) { return this.on().some(x => x.id === id); },
-  firstScreen() { const sc = this.on()[0]; return this.last[sc.id] || sc.first; },
+  firstScreen() { const sc = this.on()[0]; const l = this.last[sc.id]; return (l && !['home','today'].includes(l)) ? l : sc.first; },
 
   // Switch an app on or off (saved to the profile, synced). The last one on
   // can't be switched off.
@@ -101,7 +101,7 @@ const Scopes = {
     if (!this.LIST.some(x => x.id === id) || !this.isOn(id)) return;
     if (id === this.current) { this._paint(); return; }
     const sc = this.LIST.find(x => x.id === id);
-    let target = this.last[id] || sc.first;
+    let target = this.last[id]; if (!target || ['home','today'].includes(target)) target = sc.first;
     // The live session tab is only there while a session runs.
     if (target === 'session' && !(typeof LiveSession !== 'undefined' && LiveSession.getSession && LiveSession.getSession())) target = sc.first;
     // On a phone the new app's screen slides in from the side the bar moved

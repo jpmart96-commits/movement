@@ -21,6 +21,12 @@ class PlanSB extends FakeSB {
   }
   async handle(route,c){
     const req=route.request(); const url=new URL(req.url());
+    if(url.pathname.startsWith('/storage/v1/object/authenticated/clips/')){
+      const f=require('path').join(__dirname,'fixtures',url.pathname.split('/').pop());
+      (this.clipGets=this.clipGets||[]).push(url.pathname);
+      if(!require('fs').existsSync(f)) return route.fulfill({status:404,body:''});
+      return route.fulfill({status:200,contentType:f.endsWith('.mp4')?'video/mp4':'image/jpeg',body:require('fs').readFileSync(f)});
+    }
     if(req.method()==='PATCH' && !this.offline){
       const t=url.pathname.replace('/rest/v1/',''), f=this.filt(url), body=JSON.parse(req.postData());
       this.rows(t).forEach((r,i,a)=>{ if(f(r)) a[i]={...r,...body}; });
@@ -33,7 +39,8 @@ class PlanSB extends FakeSB {
 const day=(date,title)=>({date,title,sessions:[
   {slot:'morning',title:'Morning',blocks:[
     {id:'m1',label:'Crow',dose:'6 × max hold',items:[{name:'crow',link:'https://www.youtube.com/watch?v=abcdefghijk'}],skills:['handbalance.B2']},
-    {id:'m2',label:'Juggling',dose:'15 min',items:[],skills:['coord.A2']}]},
+    {id:'m2',label:'Juggling',dose:'15 min',items:[],skills:['coord.A2']},
+    {id:'m3',label:'Compression',dose:'3 × 8',items:[{name:'Seated leg lifts',clip:'c2p-seated-leg-lifts'}],skills:['core.A1']}]},
   {slot:'evening',title:'Evening',blocks:[{id:'e1',label:'Pull-ups',dose:'5 × 4',items:[],skills:['hanging.B4']}]}]});
 
 (async()=>{
@@ -43,12 +50,17 @@ const day=(date,title)=>({date,title,sessions:[
   sb.rows('plan_days').push({user_id:UID,date:'2026-12-18',data:day('2026-12-18','Crawls'),ticks:{},history:[]});
   sb.rows('plan_days').push({user_id:UID,date:'2026-11-01',data:day('2026-11-01','Old'),ticks:{},history:[]});
   const A=await newDevice(browser,sb,{time:T});
+  await A.page.route('https://i.ytimg.com/**', r=>r.fulfill({status:200,contentType:'image/jpeg',body:require('fs').readFileSync(__dirname+'/fixtures/c2p-seated-leg-lifts.jpg')}));
   await A.page.route('https://www.youtube.com/**', r=>r.fulfill({status:200,contentType:'text/html',body:'<html></html>'}));
   await A.page.goto('http://app.local/index.html'); await A.page.clock.runFor(3000); await W(1200);
 
   ok(await A.page.isVisible('#screen-plan.active'), 'boot opens the Plan screen');
   ok(/Drills · pull/.test(await A.page.textContent('#plan-body')), "today's plan loads from plan_days");
-  ok((await A.page.$$('.pl-block')).length===3, 'one row per block');
+  ok((await A.page.$$('.pl-block')).length===4, 'one row per block');
+  ok(!(await A.page.isVisible('.nav-btn[data-screen="home"]')) && !(await A.page.isVisible('.nav-btn[data-screen="today"]')), 'Block and Today are out of the menu');
+  ok(await A.page.isVisible('.pl-tile.yt img[src*="i.ytimg.com/vi/abcdefghijk"]'), 'a YouTube exercise shows its still');
+  await A.page.waitForFunction(()=>{const v=document.querySelector('.pl-tile video[data-clip]');return v&&v.src.startsWith('blob:');},null,{timeout:5000}).catch(()=>{});
+  ok(await A.page.evaluate(()=>{const v=document.querySelector('.pl-tile video[data-clip]');return !!(v&&v.src.startsWith('blob:'));}), 'a clip loads from private storage into the tile');
   ok(!(await A.page.evaluate(()=>!!Plan.days['2026-11-01'])), 'only a window around today is fetched');
   await A.page.screenshot({path:out+'/plan-today.png',fullPage:true});
 
@@ -58,7 +70,7 @@ const day=(date,title)=>({date,title,sessions:[
   const row=sb.rows('plan_days').find(r=>r.date==='2026-12-17');
   ok(row.ticks.m1===true, 'tick reaches the server');
   ok(sb.patches && sb.patches.every(p=>Object.keys(p.body).join()==='ticks'), 'the app writes only ticks');
-  ok(/1\/3/.test(await A.page.textContent('.pl-count')), 'counter 1/3');
+  ok(/1\/4/.test(await A.page.textContent('.pl-count')), 'counter 1/4');
 
   // Claude rewrites the plan; tick kept
   sb.rows('plan_days').find(r=>r.date==='2026-12-17').data=day('2026-12-17','Drills · pull (edited)');
@@ -77,7 +89,7 @@ const day=(date,title)=>({date,title,sessions:[
   ok((await A.page.$$('.pl-block.done')).length===2, 'server copy does not undo a local tick');
 
   // video in app
-  await A.page.locator('.pl-item').first().click(); await W(300);
+  await A.page.locator('.pl-tile.yt').first().click(); await W(300);
   ok(await A.page.isVisible('#idea-watch-backdrop iframe[src*="youtube.com/embed/abcdefghijk"]'), 'video plays inside the app');
   await A.page.evaluate(()=>closeIdeaWatch());
 
@@ -87,6 +99,13 @@ const day=(date,title)=>({date,title,sessions:[
   ok(/Crow/.test(sheet) && /30 s/.test(sheet), 'chip opens its stage: name and pass test');
   ok(/In the plan/.test(sheet), 'stage lists the days that train it');
   await A.page.screenshot({path:out+'/plan-stage.png',fullPage:true});
+  await A.page.evaluate(()=>Plan.openStage('core.A1')); await W(800);
+  ok((await A.page.$$('#plan-sheet-body .pl-st-row')).length===8, 'progression shows every stage of the branch as a row');
+  ok(await A.page.evaluate(()=>!![...document.querySelectorAll('#plan-sheet-body .pl-st-row')][0].querySelector('video[data-clip]')), 'stage row carries its clips');
+  await A.page.screenshot({path:out+'/plan-progression.png',fullPage:false});
+  await A.page.click('#plan-sheet-body .pl-st-row .pl-tile'); await W(600);
+  ok(await A.page.isVisible('#plan-sheet-body video.pl-big'), 'tapping a clip opens it big');
+  await A.page.evaluate(()=>Plan.openStage('handbalance.B2')); await W(300);
   await A.page.click('#plan-sheet-body .pl-sh-status >> text=practising'); await W(500);
   const st=sb.rows('overrides').find(r=>r.store_key==='skill_status');
   if(!st) console.log(sb.log.slice(-8));
