@@ -112,6 +112,21 @@ const CLIPS = {
   "cal-straddle-planche": { name: "Straddle planche", stages: [], from: "Every calisthenics skill in 3 years", ex: "straddle-planche" },
   "cal-straddle-90-pushup": { name: "Straddle 90-degree push-up", stages: [], from: "Every calisthenics skill in 3 years", ex: "straddle-90-pushup" },
   "cal-handstand-to-kip-up": { name: "Handstand to kip-up", stages: [], from: "Every calisthenics skill in 3 years", ex: "handstand-kip-up" },
+  "ath-atg-split-squat-switch": { name: "ATG split squat switches", stages: ["bodyweight.L1"], from: "How are you so athletic?", ex: "atg-split-squat-switch" },
+  "ath-split-stance-switch": { name: "Split stance switches", stages: ["running.A5"], from: "How are you so athletic?", ex: "split-stance-switch" },
+  "ath-a-skip": { name: "A-skips", stages: ["running.A5"], from: "How are you so athletic?", ex: "a-skip" },
+  "ath-pogo-hops": { name: "Pogo hops", stages: [], from: "How are you so athletic?", ex: "pogo-hops" },
+  "ath-sumo-pulses": { name: "Sumo pulses", stages: [], from: "How are you so athletic?", ex: "sumo-pulses" },
+  "ath-bulgarian-hops": { name: "Bulgarian hops", stages: ["bodyweight.L1"], from: "How are you so athletic?", ex: "bulgarian-hops" },
+  "ath-step-up-jumps": { name: "Alternating step-up jumps", stages: [], from: "How are you so athletic?", ex: "step-up-jumps" },
+  "cb-ball-footwork-close": { name: "Ball footwork close-up", stages: ["coord.C4"], from: "Berlin Movement Lab ball drills", ex: "ball-footwork" },
+  "acro-frog-pike": { name: "Frog pike", stages: ["handbalance.D1"], from: "Acrobatics conditioning, 7 patterns", ex: "frog-pike" },
+  "acro-rebound-plank": { name: "Rebound plank", stages: ["handbalance.A4"], from: "Acrobatics conditioning, 7 patterns", ex: "slingshot-rebound-plank" },
+  "acro-pass-through-pulse": { name: "Pass-through pulse", stages: ["floor.A2"], from: "Acrobatics conditioning, 7 patterns", ex: "pass-through-pulse" },
+  "acro-pop-tuck": { name: "Controlled pop tuck", stages: ["handbalance.C5"], from: "Acrobatics conditioning, 7 patterns", ex: "controlled-pop-tuck" },
+  "acro-headstand-press": { name: "Headstand press", stages: ["handbalance.B4"], from: "Acrobatics conditioning, 7 patterns", ex: "headstand-press" },
+  "acro-controlled-drop": { name: "Controlled drop", stages: ["floor.B1"], from: "Acrobatics conditioning, 7 patterns", ex: "controlled-drop" },
+  "acro-role-negativa": { name: "Role negativa", stages: ["floor.D5"], from: "Acrobatics conditioning, 7 patterns", ex: "two-limbs-negativa" },
 };
 
 // First clip for a library exercise, or null.
