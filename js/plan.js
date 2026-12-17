@@ -252,17 +252,18 @@ const Plan = {
     const day = this.days[date]; if (!day) return;
     const b = (day.data.sessions || []).flatMap(s => s.blocks || []).find(x => x.id === blockId);
     const it = b && b.items && b.items[i]; if (!it) return;
-    if (it.clip) return this.openClip(it.clip, it.name);
+    if (it.clip) return this.openClip(it.clip, it.name, it.link);
     if (!it.link) return;
     if (/claude\.ai\/artifact/.test(it.link)) { window.open(it.link, '_blank', 'noopener'); return; }
     openIdeaWatch(it.link);
   },
 
-  openClip(id, name) {
+  openClip(id, name, link) {
     const e = this._esc, c = (typeof CLIPS !== 'undefined' && CLIPS[id]) || {};
     const chips = (c.stages || []).map(ref => { const st = this.stage(ref); return st ? `<button class="pl-skill" onclick="Plan.openStage('${ref}')">${e(st.tree.name)} · ${e(st.stage.id)} ${e(st.stage.name)}</button>` : ''; }).join('');
     this._sheet(`<div class="pl-sh-kicker">${e(c.from || 'Clip')}</div><div class="pl-sh-title">${e(name || c.name || id)}</div>
       <video class="pl-big" muted loop playsinline autoplay controls data-clip="${e(id)}"></video>
+      ${link ? `<button class="btn-ghost pl-sh-yt" onclick="openIdeaWatch('${e(link)}')">Learn the technique ▶</button>` : ''}
       ${chips ? `<div class="pl-skills">${chips}</div>` : ''}`);
   },
 
@@ -304,7 +305,7 @@ const Plan = {
     const e = this._esc, cur = this.statusOf(ref);
     const rows = st.branch.stages.map(s => {
       const r = st.tree.id + '.' + s.id;
-      const media = this._stageMedia(r).map(it => this._tile(it, it.clip ? `Plan.openClip('${e(it.clip)}')` : `openIdeaWatch('${e(it.link)}')`, 'sm')).join('');
+      const media = this._stageMedia(r).map(it => this._tile(it, it.clip ? `Plan.openClip('${e(it.clip)}','${e(it.name)}','${e(it.link || '')}')` : `openIdeaWatch('${e(it.link)}')`, 'sm')).join('');
       return `<div class="pl-st-row${r === ref ? ' on' : ''} st-${this.statusOf(r).replace(' ', '-')}">
         <button class="pl-st-head" onclick="Plan.openStage('${r}')"><b>${e(s.id)}</b><span>${e(s.name)}<small>${e(s.pass)}</small></span><i>${e(this.statusOf(r))}</i></button>
         ${media ? `<div class="pl-tiles row">${media}</div>` : `<a class="pl-st-search" href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.name + ' tutorial')}" target="_blank" rel="noopener noreferrer">No clip yet · search ↗</a>`}
