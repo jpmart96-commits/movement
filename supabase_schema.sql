@@ -222,3 +222,23 @@ revoke execute on function public.take_backups(int) from public, anon, authentic
 
 select cron.unschedule(jobid) from cron.job where jobname = 'movement-nightly-backup';
 select cron.schedule('movement-nightly-backup', '17 3 * * *', $$select public.take_backups(21)$$);
+
+-- ── Plan days (js/plan.js) ─────────────────────────────────────
+-- One row per date. Claude writes `data` (sessions → blocks) and appends to
+-- `history`; the app writes only `ticks` ({ blockId: true }).
+create table if not exists public.plan_days (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references auth.users(id) on delete cascade not null,
+  date date not null,
+  data jsonb not null default '{}'::jsonb,
+  ticks jsonb not null default '{}'::jsonb,
+  history jsonb not null default '[]'::jsonb,
+  updated_at timestamptz not null default now(),
+  unique(user_id, date)
+);
+alter table public.plan_days enable row level security;
+do $$ begin
+  if not exists (select 1 from pg_policies where tablename='plan_days' and policyname='plan_days: own data') then
+    create policy "plan_days: own data" on public.plan_days for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+  end if;
+end $$;

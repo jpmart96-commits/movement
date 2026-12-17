@@ -28,7 +28,7 @@
 
 const Scopes = {
   LIST: [
-    { id: 'train',  label: 'Training',  first: 'home' },
+    { id: 'train',  label: 'Training',  first: 'plan' },
     { id: 'daylog', label: 'Daily log', first: 'daylog-checkin' },
     { id: 'meals',  label: 'Meals',     first: 'meals-week' },
   ],

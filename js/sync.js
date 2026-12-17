@@ -1079,6 +1079,8 @@ async function boot() {
   const restored = LiveSession.restore(s => { App.session = s; if (App.screen === 'session') renderSessionScreen(); });
   if (restored) App.session = restored;
   renderHome();
+  // Training opens on the Plan (js/plan.js).
+  if (typeof Plan !== 'undefined') navTo('plan');
   // Apps switched off in the top shade (js/shade.js): hide them, and leave
   // Training if it is one of them.
   if (typeof Scopes !== 'undefined') Scopes.applyModules();
@@ -1118,6 +1120,7 @@ async function manualSync() {
     }
     // Re-render current screen
     if (App.screen === 'home')     renderHome();
+    if (App.screen === 'plan' && typeof Plan !== 'undefined') Plan.show();
     if (App.screen === 'goals')    renderGoals();
     if (App.screen === 'settings') renderSettings();
     if (App.screen === 'log')      renderLog();

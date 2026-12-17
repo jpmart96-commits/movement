@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="css/meals.css">
 <link rel="stylesheet" href="css/daylog.css">
 <link rel="stylesheet" href="css/shade.css">
+<link rel="stylesheet" href="css/plan.css">
 </head>
 <body>
 
@@ -60,7 +61,10 @@
   </div>
   <div class="nav-viewport"><div class="nav-track" id="nav-track">
   <div class="nav-group on" data-scope="train">
-    <button class="nav-btn active" data-screen="home" onclick="navTo('home')" aria-label="Block">
+    <button class="nav-btn active" data-screen="plan" onclick="navTo('plan')" aria-label="Plan">
+      <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l1.5 1.5L12 7M8 14l1.5 1.5L12 13M14 8h3M14 14h3"/></svg><span>Plan</span>
+    </button>
+    <button class="nav-btn" data-screen="home" onclick="navTo('home')" aria-label="Block">
       <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span>Block</span>
     </button>
     <button class="nav-btn" data-screen="today" onclick="navTo('today')" aria-label="Today">
@@ -118,7 +122,7 @@
 </nav>
 
 <!-- ═══ HOME ═══════════════════════════════════════════════════ -->
-<main id="screen-home" class="screen active">
+<main id="screen-home" class="screen">
   <div id="block-body"></div>
 </main>
 
@@ -224,6 +228,17 @@
     <div id="compose-rationale"></div>
     <div id="compose-blocks"></div>
     <button class="btn-primary" style="margin-top:.5rem" onclick="buildAndStart()">Generate session ↗</button>
+  </div>
+</main>
+
+<!-- ═══ PLAN (js/plan.js) ═════════════════════════════════════ -->
+<main id="screen-plan" class="screen">
+  <div id="plan-body"></div>
+  <div class="modal-backdrop" id="plan-sheet-backdrop" style="display:none" onclick="Plan.closeSheet()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="Plan.closeSheet()">✕</button>
+      <div id="plan-sheet-body"></div>
+    </div>
   </div>
 </main>
 
@@ -554,6 +569,8 @@ function setTheme(t) {
 <script src="data/meals.js"></script>
 <script src="js/meals.js"></script>
 <script src="js/daylog.js"></script>
+<script src="data/trees.js"></script>
+<script src="js/plan.js"></script>
 <script src="js/scopes.js"></script>
 <script src="js/shade.js"></script>
 <script>
@@ -575,6 +592,7 @@ function navTo(screen) {
   App.screen = screen;
   if (typeof Scopes !== 'undefined') Scopes.entered(scope, screen);
   document.getElementById('fab').style.display = 'none';
+  if (screen === 'plan')     Plan.show();
   if (screen === 'home')     renderHome();
   if (screen === 'today')    renderToday();
   if (screen === 'progress') renderProgress();
