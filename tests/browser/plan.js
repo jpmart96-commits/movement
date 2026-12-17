@@ -115,6 +115,14 @@ const day=(date,title)=>({date,title,sessions:[
   await A.page.screenshot({path:out+'/plan-trees.png',fullPage:true});
   await A.page.evaluate(()=>Plan.closeSheet());
 
+  // library: new exercises + clip demos
+  ok(await A.page.evaluate(()=>['crow','pistol-squat','dragon-flag','orangutan-swings'].every(id=>LIBRARY.some(e=>e.id===id))), 'new exercises are in the library');
+  ok(await A.page.evaluate(()=>clipForExercise('pike-sit-free')==='c2p-seated-leg-lifts'), 'an existing exercise finds its clip');
+  await A.page.evaluate(()=>{Plan.closeSheet();navTo('library');openLibSheet('pike-sit-free');}); await W(800);
+  ok(await A.page.evaluate(()=>{const v=document.querySelector('.lib-demo.clip video');return !!(v&&v.src.startsWith('blob:'));}), 'library sheet plays the clip as the demo');
+  await A.page.screenshot({path:out+'/plan-libsheet.png'});
+  await A.page.evaluate(()=>{closeLibSheet();navTo('plan');}); await W(300);
+
   // next day + empty day
   await A.page.click('.pl-nav[aria-label="Next day"]'); await W(200);
   ok(/Crawls/.test(await A.page.textContent('#plan-body')), 'next day');
